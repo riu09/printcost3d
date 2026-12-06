@@ -1,0 +1,2544 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PRINT COST 3D</title>
+<meta name="description" content="Tính giá thành sản phẩm in 3D – hoạt động offline, lưu dữ liệu trên thiết bị.">
+<meta name="theme-color" content="#14171c">
+<meta name="color-scheme" content="light dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PrintCost 3D">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmMjZhMWIiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYjkzYTBhIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0idXJsKCNnKSIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI1NiAyNjgpIj4KICAgIDxwYXRoIGQ9Ik0wLTE1MEwxMzAtNzUgMCAwLTEzMC03NXoiIGZpbGw9IiNmZmYiLz4KICAgIDxwYXRoIGQ9Ik0tMTMwLTc1TDAgMFYxNTBMLTEzMCA3NXoiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iLjgiLz4KICAgIDxwYXRoIGQ9Ik0xMzAtNzVMMCAwVjE1MEwxMzAgNzV6IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9Ii41MiIvPgogICAgPGcgc3Ryb2tlPSIjYzI0MTBjIiBzdHJva2Utb3BhY2l0eT0iLjMyIiBzdHJva2Utd2lkdGg9IjciIGZpbGw9Im5vbmUiPgogICAgICA8cGF0aCBkPSJNLTEzMC00NUwwIDMwTS0xMzAtMTVMMCA2ME0tMTMwIDE1TDAgOTBNLTEzMCA0NUwwIDEyMCIvPgogICAgICA8cGF0aCBkPSJNMCAzMEwxMzAtNDVNMCA2MEwxMzAtMTVNMCA5MEwxMzAgMTVNMCAxMjBMMTMwIDQ1Ii8+CiAgICA8L2c+CiAgPC9nPgo8L3N2Zz4K" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+/* PRINT COST 3D – giao diện */
+:root {
+  --bg: #f3f4f6;
+  --surface: #ffffff;
+  --surface-2: #f8f9fb;
+  --text: #14171c;
+  --muted: #5b6471;
+  --border: #e2e6ec;
+  --border-strong: #c8cfd9;
+  --top: #14171c;
+  --top-text: #f3f4f6;
+  --top-muted: #a3acb8;
+  --primary: #c2410c;
+  --primary-press: #9a330a;
+  --primary-soft: #fff0e6;
+  --a: #0f766e;
+  --a-soft: #e9f7f4;
+  --a-border: #b5e1d9;
+  --b: #c2410c;
+  --b-soft: #fff3eb;
+  --b-border: #f5c4a3;
+  --danger: #b91c1c;
+  --danger-soft: #fdecec;
+  --info: #1e4fd1;
+  --info-soft: #ecf2ff;
+  --warn: #7a4f00;
+  --warn-soft: #fff6dc;
+  --ok: #15803d;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 1px 3px rgba(16, 24, 40, .07);
+  --focus: 0 0 0 3px rgba(194, 65, 12, .22);
+  --nav-h: 62px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d0f13;
+    --surface: #161a20;
+    --surface-2: #1c2027;
+    --text: #e8ebef;
+    --muted: #9ba5b2;
+    --border: #272c35;
+    --border-strong: #39404c;
+    --top: #08090c;
+    --primary-soft: #2c1a0f;
+    --a: #3cc7b5;
+    --a-soft: #0f2420;
+    --a-border: #1d4740;
+    --b: #f28c4f;
+    --b-soft: #26160c;
+    --b-border: #57301a;
+    --danger: #f27272;
+    --danger-soft: #2c1414;
+    --info: #8fb0ff;
+    --info-soft: #141d33;
+    --warn: #f3c969;
+    --warn-soft: #2a220e;
+    --ok: #4ade80;
+    --shadow: none;
+    --focus: 0 0 0 3px rgba(242, 140, 79, .3);
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--text);
+  background: var(--bg);
+  padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom));
+  -webkit-tap-highlight-color: transparent;
+}
+[hidden] { display: none !important; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .9em; background: var(--surface-2); padding: 1px 5px; border-radius: 5px; }
+
+/* ---------- thanh trên & điều hướng ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; gap: 16px;
+  background: var(--top); color: var(--top-text);
+  padding: calc(env(safe-area-inset-top) + 10px) max(16px, env(safe-area-inset-right)) 10px max(16px, env(safe-area-inset-left));
+}
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: .05em; font-size: 15px; text-decoration: none; white-space: nowrap; }
+.brand svg { width: 30px; height: 30px; flex: none; }
+.brand b { color: #fb923c; }
+
+.tabs {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  background: var(--surface); border-top: 1px solid var(--border);
+  padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+.tabs a {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  height: var(--nav-h); color: var(--muted); text-decoration: none; font-size: 11.5px; font-weight: 600;
+}
+.tabs a svg { width: 23px; height: 23px; }
+.tabs a.active { color: var(--primary); }
+@media (prefers-color-scheme: dark) { .tabs a.active { color: var(--b); } }
+
+@media (min-width: 860px) {
+  body { padding-bottom: 0; }
+  .tabs { position: static; display: flex; gap: 4px; margin-left: auto; background: transparent; border: 0; padding: 0; }
+  .tabs a { flex-direction: row; gap: 7px; height: 38px; padding: 0 14px; border-radius: 999px; color: var(--top-muted); font-size: 14px; }
+  .tabs a svg { width: 18px; height: 18px; }
+  .tabs a:hover { color: #fff; }
+  .tabs a.active, .tabs a.active:hover { color: #fff; background: rgba(255, 255, 255, .12); }
+}
+
+/* ---------- bố cục ---------- */
+main { max-width: 1140px; margin: 0 auto; padding: 16px max(16px, env(safe-area-inset-right)) 28px max(16px, env(safe-area-inset-left)); }
+.boot { text-align: center; color: var(--muted); padding: 48px 0; }
+.page-title { font-size: 22px; line-height: 1.2; margin: 2px 0 14px; letter-spacing: -.01em; }
+.page-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
+.page-head .page-title { margin-bottom: 8px; }
+.lead { color: var(--muted); font-size: 14px; margin: 0 0 14px; max-width: 70ch; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
+.panel + .panel { margin-top: 14px; }
+.panel h2 { font-size: 17px; margin: 0 0 12px; }
+.calc-grid { display: grid; gap: 14px; }
+@media (min-width: 860px) {
+  .calc-grid { grid-template-columns: minmax(340px, 410px) minmax(0, 1fr); align-items: start; }
+  .result-wrap { position: sticky; top: 74px; }
+}
+.foot { text-align: center; color: var(--muted); font-size: 13px; margin: 20px 0 4px; }
+
+/* ---------- biểu mẫu ---------- */
+.field { margin: 0 0 14px; padding: 0; border: 0; min-width: 0; }
+label, legend { display: block; font-weight: 650; font-size: 14px; margin: 0 0 6px; padding: 0; }
+input[type=text], input[type=search], input[type=date], select, textarea {
+  width: 100%; min-height: 46px; padding: 10px 12px;
+  font-size: 16px; color: var(--text);
+  background: var(--surface-2); border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
+  outline: none; -webkit-appearance: none; appearance: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+textarea { min-height: 70px; resize: vertical; }
+input[type=date] { display: block; }
+input:focus, select:focus, textarea:focus { border-color: var(--primary); box-shadow: var(--focus); }
+select {
+  padding-right: 36px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 7.5l5 5 5-5' fill='none' stroke='%238a94a3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 10px center; background-size: 18px;
+  text-overflow: ellipsis;
+}
+.ig {
+  display: flex; align-items: center; min-height: 46px;
+  background: var(--surface-2); border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
+  transition: border-color .15s, box-shadow .15s;
+}
+.ig:focus-within { border-color: var(--primary); box-shadow: var(--focus); }
+.ig input[type=text] { flex: 1; min-width: 0; border: 0; background: transparent; box-shadow: none; min-height: 44px; font-variant-numeric: tabular-nums; }
+.ig input[type=text]:focus { box-shadow: none; }
+.ig .u { padding: 0 12px 0 2px; color: var(--muted); font-size: 14px; white-space: nowrap; }
+.has-err .ig, .has-err > input, .has-err select, .has-err .stepper input { border-color: var(--danger) !important; }
+.err { color: var(--danger); font-size: 13px; margin-top: 5px; }
+.err:empty { display: none; }
+.hint { color: var(--muted); font-size: 13px; margin: 6px 0 0; }
+.info-line { color: var(--muted); font-size: 13px; margin-top: 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.info-line .lnk { color: var(--primary); font-weight: 600; background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 2px; font-size: 13px; }
+@media (prefers-color-scheme: dark) { .info-line .lnk { color: var(--b); } }
+.row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.row-select { display: grid; grid-template-columns: 1fr 46px; gap: 8px; }
+.icon-btn { min-height: 46px; border-radius: var(--radius-sm); border: 1px solid var(--border-strong); background: var(--surface); font-size: 20px; font-weight: 700; color: var(--primary); }
+.icon-btn:active { background: var(--primary-soft); }
+.check { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; font-size: 14px; margin: 0; cursor: pointer; }
+.check input { width: 18px; height: 18px; accent-color: var(--primary); }
+
+.seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 3px; padding: 3px; background: var(--surface-2); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); }
+.seg label { position: relative; margin: 0; font-weight: 600; }
+.seg input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.seg span { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 38px; padding: 4px 8px; border-radius: 8px; font-size: 14px; color: var(--muted); }
+.seg input:checked + span { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgba(16, 24, 40, .14); }
+.seg input:focus-visible + span { outline: 2px solid var(--primary); outline-offset: 1px; }
+@media (prefers-color-scheme: dark) { .seg input:checked + span { background: var(--border-strong); } }
+.seg.small span { min-height: 32px; font-size: 13px; }
+
+.stepper { display: grid; grid-template-columns: 50px 1fr 50px; gap: 8px; }
+.stepper button { min-height: 46px; border-radius: var(--radius-sm); border: 1px solid var(--border-strong); background: var(--surface); font-size: 22px; line-height: 1; }
+.stepper button:active { background: var(--surface-2); }
+.stepper input { text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* ---------- nút ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 0 16px; border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong); background: var(--surface); color: var(--text);
+  font-weight: 650; font-size: 15px; text-decoration: none; white-space: nowrap;
+}
+.btn:active { background: var(--surface-2); }
+.btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn.primary:active { background: var(--primary-press); border-color: var(--primary-press); }
+.btn.big { width: 100%; min-height: 56px; font-size: 17px; font-weight: 800; letter-spacing: .05em; box-shadow: 0 6px 18px rgba(194, 65, 12, .28); }
+.btn.ghost { background: transparent; border-color: transparent; color: var(--muted); }
+.btn.danger { color: var(--danger); border-color: var(--border-strong); }
+.btn.danger.solid { background: var(--danger); border-color: var(--danger); color: #fff; }
+@media (prefers-color-scheme: dark) { .btn.danger.solid { color: #1a0b0b; } }
+.btn.sm { min-height: 36px; padding: 0 12px; font-size: 14px; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn:focus-visible, .icon-btn:focus-visible, .stepper button:focus-visible, .qi:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.actions.stack { display: grid; grid-template-columns: 1fr; }
+.actions.end { justify-content: flex-end; }
+
+/* ---------- banner, trống ---------- */
+.banner { border-radius: var(--radius-sm); padding: 10px 12px; font-size: 14px; margin: 0 0 12px; }
+.banner.info { background: var(--info-soft); color: var(--info); }
+.banner.warn { background: var(--warn-soft); color: var(--warn); }
+.banner .btn { margin-top: 8px; }
+.empty { text-align: center; color: var(--muted); padding: 30px 18px; }
+.empty svg { width: 52px; height: 52px; opacity: .45; }
+.empty p { margin: 10px auto 0; max-width: 36ch; }
+.empty .btn { margin-top: 14px; }
+.ta { color: var(--a); font-weight: 700; }
+.tb { color: var(--b); font-weight: 700; }
+
+/* ---------- kết quả ---------- */
+.res-head { margin-bottom: 12px; }
+.res-head .rn { font-weight: 750; font-size: 17px; line-height: 1.3; }
+.res-head .rm { color: var(--muted); font-size: 13px; margin-top: 2px; }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pc { min-width: 0; padding: 12px; border-radius: var(--radius); border: 1px solid; }
+.pc-a { background: var(--a-soft); border-color: var(--a-border); }
+.pc-b { background: var(--b-soft); border-color: var(--b-border); }
+.pc-tag { display: flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+.pc-a .pc-tag { color: var(--a); }
+.pc-b .pc-tag { color: var(--b); }
+.pc-badge { display: inline-grid; place-items: center; width: 21px; height: 21px; border-radius: 6px; color: var(--bg); font-size: 12px; flex: none; }
+.pc-a .pc-badge { background: var(--a); }
+.pc-b .pc-badge { background: var(--b); }
+.pc-sub { color: var(--muted); font-size: 12px; margin-top: 3px; }
+.pc-big { margin-top: 10px; font-size: clamp(19px, 5.8vw, 30px); font-weight: 800; letter-spacing: -.02em; line-height: 1.1; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.pc-lbl { color: var(--muted); font-size: 12px; margin-top: 3px; }
+.pc-unit { margin-top: 10px; padding-top: 9px; border-top: 1px dashed var(--border-strong); font-size: 13px; color: var(--muted); }
+.pc-unit b { display: block; color: var(--text); font-size: 16px; font-variant-numeric: tabular-nums; }
+.diffbar { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin-top: 10px; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--surface-2); border: 1px solid var(--border); font-size: 14px; }
+.diffbar b { font-variant-numeric: tabular-nums; }
+.diffbar .muted { color: var(--muted); font-size: 13px; }
+.view-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 16px; }
+.view-row h3 { margin: 0; font-size: 15px; }
+.view-row .seg { min-width: 200px; }
+.bd { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 14px; font-variant-numeric: tabular-nums; }
+.bd th, .bd td { padding: 9px 6px; border-bottom: 1px solid var(--border); text-align: right; vertical-align: top; }
+.bd th:first-child, .bd td:first-child { text-align: left; padding-left: 0; }
+.bd th:last-child, .bd td:last-child { padding-right: 0; }
+.bd thead th { font-size: 11.5px; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.bd thead .ca, .bd tfoot .ca { color: var(--a); }
+.bd thead .cb, .bd tfoot .cb { color: var(--b); }
+.bd td small { display: block; color: var(--muted); font-size: 11.5px; line-height: 1.35; margin-top: 2px; overflow-wrap: anywhere; }
+.bd td.na { color: var(--border-strong); }
+.bd tfoot th { border-bottom: 0; padding-top: 12px; font-size: 15px; white-space: nowrap; }
+.facts { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin-top: 14px; font-size: 13px; }
+.facts span { color: var(--muted); }
+.facts b { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.footnote { color: var(--muted); font-size: 12px; margin: 12px 0 0; }
+.result.stale .res-body { opacity: .38; filter: saturate(.3); pointer-events: none; }
+.stale-note { display: none; }
+.result.stale .stale-note { display: block; }
+.saved-mark { color: var(--ok); font-weight: 650; font-size: 14px; align-self: center; }
+
+/* ---------- danh sách ---------- */
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: 12px; }
+.toolbar input[type=search] { flex: 1 1 240px; }
+.list { display: grid; gap: 10px; }
+@media (min-width: 720px) { .list.cols { grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); } }
+.card { min-width: 0; padding: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+.card.is-hidden { opacity: .62; }
+.card-head { display: flex; align-items: center; gap: 8px; }
+.card-head .title { flex: 1; min-width: 0; font-weight: 700; font-size: 16px; overflow-wrap: anywhere; }
+.chip { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 650; white-space: nowrap; color: var(--muted); background: var(--surface-2); border: 1px solid var(--border); }
+.chip.hot { color: var(--b); background: var(--b-soft); border-color: var(--b-border); }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 5px 14px; margin-top: 10px; font-size: 14px; }
+.kv span { color: var(--muted); }
+.kv b { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.kv-left b { text-align: left; }
+.kv-left { margin-top: 0; }
+.note { margin-top: 8px; font-size: 13px; color: var(--muted); font-style: italic; overflow-wrap: anywhere; }
+.card-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.price-big { margin-top: 8px; font-size: 22px; font-weight: 800; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.price-big small { font-size: 14px; font-weight: 600; color: var(--muted); }
+.dot { width: 16px; height: 16px; border-radius: 50%; flex: none; border: 1px solid rgba(127, 127, 127, .45); display: inline-block; vertical-align: -3px; }
+.dot.sm { width: 12px; height: 12px; vertical-align: -1px; }
+
+.qi { display: block; width: 100%; text-align: left; padding: 12px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+.qi:active { background: var(--surface-2); }
+.qi span { display: block; }
+.qi .qi-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.qi .qi-name { font-weight: 700; overflow-wrap: anywhere; }
+.qi .qi-date { flex: none; color: var(--muted); font-size: 12px; }
+.qi .qi-meta { color: var(--muted); font-size: 13px; margin-top: 3px; }
+.qi .qi-prices { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.tag-a, .tag-b { display: inline-block; padding: 3px 8px; border-radius: 8px; font-weight: 700; }
+.tag-a { color: var(--a); background: var(--a-soft); }
+.tag-b { color: var(--b); background: var(--b-soft); }
+.qi .qi-prices .per { color: var(--muted); padding: 3px 2px; display: inline-block; }
+
+/* ---------- hộp thoại ---------- */
+dialog { width: 100%; max-width: min(560px, calc(100vw - 24px)); max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); padding: 0; border: 0; background: transparent; color: var(--text); overflow: visible; }
+dialog::backdrop { background: rgba(6, 8, 12, .55); }
+.modal-card { max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 18px; background: var(--surface); border-radius: 18px; box-shadow: 0 24px 60px rgba(0, 0, 0, .3); }
+.modal-card h2 { margin: 0 0 4px; font-size: 19px; }
+.modal-card .sub { color: var(--muted); font-size: 13px; margin: 0 0 14px; }
+.modal-card h3 { font-size: 15px; margin: 16px 0 8px; }
+.modal-card .actions { position: sticky; bottom: -18px; margin: 16px -18px -18px; padding: 12px 18px calc(12px + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--border); }
+.modal-card.small { max-width: 420px; margin: 0 auto; }
+.modal-card.small .actions { position: static; margin: 16px 0 0; padding: 0; border: 0; }
+.sec { margin: 4px 0 10px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 12px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.preview { margin: 4px 0 6px; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--surface-2); border: 1px solid var(--border); font-size: 14px; }
+.preview b { font-variant-numeric: tabular-nums; }
+.color-row { display: grid; grid-template-columns: 1fr 52px; gap: 8px; }
+input[type=color] { width: 52px; height: 46px; padding: 3px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--surface-2); }
+@media (max-width: 600px) {
+  dialog#modal { max-width: 100vw; margin: auto 0 0; }
+  dialog#modal .modal-card { border-radius: 18px 18px 0 0; max-height: 92vh; max-height: 92dvh; }
+}
+/* trình duyệt không hỗ trợ <dialog> */
+dialog.fallback[open] { position: fixed; inset: 0; z-index: 200; display: flex; align-items: flex-end; justify-content: center; max-width: none; max-height: none; height: 100%; background: rgba(6, 8, 12, .55); }
+
+/* ---------- cài đặt ---------- */
+details { border-top: 1px solid var(--border); padding: 11px 0; }
+details:last-child { padding-bottom: 0; }
+summary { font-weight: 650; cursor: pointer; }
+details ol { margin: 8px 0 2px; padding-left: 22px; font-size: 14px; }
+details li { margin: 5px 0; }
+.status-ok { color: var(--ok); font-weight: 650; }
+.status-warn { color: var(--warn); font-weight: 650; }
+
+/* ---------- thông báo ---------- */
+#toast {
+  position: fixed; top: auto; right: auto; left: 50%; bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 14px); z-index: 100;
+  margin: 0; border: 0; overflow: visible; width: max-content; height: auto; inset-block-start: auto;
+  max-width: calc(100vw - 32px); padding: 11px 16px; border-radius: 12px;
+  background: #1d222a; color: #fff; font-size: 14px; font-weight: 600; text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .25);
+  opacity: 0; transform: translate(-50%, 16px); pointer-events: none; transition: opacity .2s, transform .2s;
+}
+#toast.show { opacity: 1; transform: translate(-50%, 0); }
+#toast.err { background: #b91c1c; }
+#toast.ok { background: #166534; }
+@media (min-width: 860px) { #toast { bottom: 24px; } }
+
+@media (max-width: 380px) {
+  main { padding-left: 12px; padding-right: 12px; }
+  .panel { padding: 14px; }
+  .pc { padding: 10px; }
+  .row-2 { gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media print {
+  .topbar, .tabs, #calc-form, .actions, #toast, .view-row .seg { display: none !important; }
+  body { background: #fff; padding: 0; }
+  .calc-grid { display: block; }
+  .panel { border: 0; box-shadow: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#/tinh-gia" aria-label="PRINT COST 3D – trang tính giá">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#c2410c"/><path d="M32 12.5l17 9.8-17 9.8-17-9.8z" fill="#fff"/><path d="M15 22.3l17 9.8v19.6l-17-9.8z" fill="#fff" fill-opacity=".72"/><path d="M49 22.3l-17 9.8v19.6l17-9.8z" fill="#fff" fill-opacity=".45"/></svg>
+    <span>PRINT COST <b>3D</b></span>
+  </a>
+  <nav class="tabs" id="nav" aria-label="Điều hướng">
+    <a href="#/tinh-gia" data-page="calc">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><rect x="8" y="5.5" width="8" height="3.5" rx="1"/><g fill="currentColor" stroke="none"><circle cx="8.8" cy="13" r="1.15"/><circle cx="12" cy="13" r="1.15"/><circle cx="15.2" cy="13" r="1.15"/><circle cx="8.8" cy="16.8" r="1.15"/><circle cx="12" cy="16.8" r="1.15"/><circle cx="15.2" cy="16.8" r="1.15"/></g></svg>
+      <span>Tính giá</span>
+    </a>
+    <a href="#/may-in" data-page="printers">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20.5v-17h16v17"/><path d="M2.5 20.5h19"/><path d="M4 7.5h16"/><path d="M10 7.5v3h4v-3"/><path d="M12 10.5v2.2"/><rect x="8" y="15.5" width="8" height="2.6" rx=".6"/></svg>
+      <span>Máy in</span>
+    </a>
+    <a href="#/nhua" data-page="filaments">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="5.2" stroke-dasharray="2 2.3"/><circle cx="12" cy="12" r="1.8"/></svg>
+      <span>Lô nhựa</span>
+    </a>
+    <a href="#/lich-su" data-page="history">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.6 12a8.4 8.4 0 1 0 2.6-6.1"/><path d="M3.6 4.4v4h4"/><path d="M12 7.6v4.6l3.1 2"/></svg>
+      <span>Lịch sử</span>
+    </a>
+    <a href="#/cai-dat" data-page="settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+      <span>Cài đặt</span>
+    </a>
+  </nav>
+</header>
+
+<main>
+  <noscript><div class="banner warn">Hãy bật JavaScript để dùng PRINT COST 3D.</div></noscript>
+  <div id="storage-warning" class="banner warn" hidden></div>
+  <div id="boot" class="boot">Đang mở dữ liệu…</div>
+
+  <!-- ============ TÍNH GIÁ ============ -->
+  <section id="page-calc" class="page" hidden>
+    <div class="calc-grid">
+      <form id="calc-form" class="panel" novalidate autocomplete="off">
+        <div id="edit-banner" class="banner info" hidden></div>
+        <h1 class="page-title">Tính giá thành</h1>
+
+        <div class="field">
+          <label for="f-name">Tên sản phẩm</label>
+          <input id="f-name" type="text" maxlength="120" placeholder="VD: Khay pin 21700 10 cell" enterkeyhint="next">
+          <div class="err" data-err="name"></div>
+        </div>
+
+        <div class="field">
+          <label for="f-printer">Máy in</label>
+          <div class="row-select">
+            <select id="f-printer" data-recalc></select>
+            <button type="button" class="icon-btn" data-action="add-printer" data-from="calc" aria-label="Thêm máy in mới" title="Thêm máy in">＋</button>
+          </div>
+          <div class="info-line" id="printer-info"></div>
+          <div class="err" data-err="printer"></div>
+        </div>
+
+        <div class="field">
+          <label for="f-batch">Lô nhựa</label>
+          <div class="row-select">
+            <select id="f-batch" data-recalc></select>
+            <button type="button" class="icon-btn" data-action="add-batch" data-from="calc" aria-label="Thêm lô nhựa mới" title="Thêm lô nhựa">＋</button>
+          </div>
+          <div class="info-line" id="batch-info"></div>
+          <div class="err" data-err="batch"></div>
+        </div>
+
+        <fieldset class="field">
+          <legend>Thời gian &amp; nhựa bên dưới là của</legend>
+          <div class="seg" role="radiogroup" aria-label="Cách nhập">
+            <label><input type="radio" name="mode" value="item" data-recalc checked><span>1 sản phẩm</span></label>
+            <label><input type="radio" name="mode" value="batch" data-recalc><span>Cả mẻ in</span></label>
+          </div>
+          <div class="hint" id="mode-hint"></div>
+        </fieldset>
+
+        <div class="field">
+          <label for="f-hours">Thời gian in</label>
+          <div class="row-2">
+            <div class="ig"><input id="f-hours" type="text" inputmode="decimal" placeholder="0" data-dec data-recalc aria-label="Số giờ"><span class="u">giờ</span></div>
+            <div class="ig"><input id="f-mins" type="text" inputmode="decimal" placeholder="0" data-dec data-recalc aria-label="Số phút"><span class="u">phút</span></div>
+          </div>
+          <div class="err" data-err="hours"></div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="f-grams">Khối lượng nhựa</label>
+            <div class="ig"><input id="f-grams" type="text" inputmode="decimal" placeholder="0" data-dec data-recalc><span class="u">g</span></div>
+            <div class="err" data-err="grams"></div>
+          </div>
+          <div class="field">
+            <label for="f-waste">Hao hụt nhựa</label>
+            <div class="ig"><input id="f-waste" type="text" inputmode="decimal" placeholder="0" data-dec data-recalc><span class="u">%</span></div>
+            <div class="err" data-err="wastePct"></div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="f-qty">Số lượng sản phẩm</label>
+          <div class="stepper">
+            <button type="button" data-action="qty-dec" aria-label="Giảm số lượng">−</button>
+            <input id="f-qty" type="text" inputmode="numeric" value="1" data-int data-recalc>
+            <button type="button" data-action="qty-inc" aria-label="Tăng số lượng">+</button>
+          </div>
+          <div class="err" data-err="qty"></div>
+        </div>
+
+        <div class="actions stack">
+          <button type="submit" class="btn primary big" id="btn-calc">TÍNH GIÁ THÀNH</button>
+          <button type="button" class="btn ghost" data-action="reset-form">Làm mới biểu mẫu</button>
+        </div>
+      </form>
+
+      <div class="result-wrap">
+        <div id="result-empty" class="panel empty">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10l19 11-19 11-19-11z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M13 21v22l19 11V32M51 21v22L32 54" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
+          <p><b>Kết quả hiển thị ở đây</b><br>Nhập thông tin rồi bấm <b>Tính giá thành</b> để xem song song giá <span class="ta">không Cost</span> và <span class="tb">có Cost</span>.</p>
+        </div>
+        <div id="result" class="panel result" hidden aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MÁY IN ============ -->
+  <section id="page-printers" class="page" hidden>
+    <div class="page-head">
+      <h1 class="page-title">Máy in</h1>
+      <button type="button" class="btn primary" data-action="add-printer">＋ Thêm máy in</button>
+    </div>
+    <p class="lead">Mỗi máy có bộ chi phí riêng. Sửa thông số máy không làm thay đổi các báo giá đã lưu.</p>
+    <div id="printer-list" class="list cols"></div>
+  </section>
+
+  <!-- ============ LÔ NHỰA ============ -->
+  <section id="page-filaments" class="page" hidden>
+    <div class="page-head">
+      <h1 class="page-title">Lô nhựa</h1>
+      <button type="button" class="btn primary" data-action="add-batch">＋ Thêm lô nhựa</button>
+    </div>
+    <p class="lead">Mỗi lần mua là một lô với giá riêng. Thêm lô mới không ghi đè giá lô cũ — mua lại cùng loại thì bấm <b>Mua đợt mới</b>.</p>
+    <div class="toolbar">
+      <input type="search" id="batch-search" placeholder="Tìm theo tên, loại, màu…" aria-label="Tìm lô nhựa">
+      <label class="check"><input type="checkbox" id="show-hidden"> Hiện cả lô đã ẩn</label>
+    </div>
+    <div id="batch-list" class="list cols"></div>
+  </section>
+
+  <!-- ============ LỊCH SỬ ============ -->
+  <section id="page-history" class="page" hidden>
+    <div class="page-head">
+      <h1 class="page-title">Lịch sử báo giá</h1>
+    </div>
+    <div class="toolbar">
+      <input type="search" id="quote-search" placeholder="Tìm theo sản phẩm, máy, lô nhựa…" aria-label="Tìm báo giá">
+    </div>
+    <div id="quote-list" class="list"></div>
+  </section>
+
+  <!-- ============ CÀI ĐẶT ============ -->
+  <section id="page-settings" class="page" hidden>
+    <h1 class="page-title">Cài đặt &amp; sao lưu</h1>
+
+    <div class="panel">
+      <h2>Giá trị mặc định</h2>
+      <div class="row-2">
+        <div class="field">
+          <label for="s-elec">Giá điện cho máy mới</label>
+          <div class="ig"><input id="s-elec" type="text" inputmode="numeric" data-int><span class="u">đ/kWh</span></div>
+          <div class="err" data-err="s-elec"></div>
+        </div>
+        <div class="field">
+          <label for="s-waste">Hao hụt nhựa</label>
+          <div class="ig"><input id="s-waste" type="text" inputmode="decimal" data-dec><span class="u">%</span></div>
+          <div class="err" data-err="s-waste"></div>
+        </div>
+      </div>
+      <p class="hint">Giá điện: lấy mức giá bậc cao nhất trên hóa đơn tiền điện của bạn (cộng VAT nếu muốn tính đủ). Hao hụt: phần nhựa bỏ đi (xả màu, in hỏng, support…), được cộng thêm vào khối lượng nhựa.</p>
+      <div class="actions">
+        <button type="button" class="btn primary" data-action="save-settings">Lưu cài đặt</button>
+        <button type="button" class="btn" data-action="apply-elec-all">Áp giá điện này cho tất cả máy</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Sao lưu &amp; khôi phục</h2>
+      <p class="hint">Dữ liệu chỉ nằm trên thiết bị này. Hãy xuất file sao lưu định kỳ và cất ở nơi khác (Tệp, iCloud, Google Drive…). File sao lưu cũng dùng để chuyển dữ liệu sang máy khác.</p>
+      <div class="actions">
+        <button type="button" class="btn primary" data-action="export">Xuất file sao lưu (.json)</button>
+        <button type="button" class="btn" data-action="import">Nhập file sao lưu…</button>
+      </div>
+      <div id="backup-info" class="hint"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Lưu trữ trên thiết bị</h2>
+      <div id="storage-info" class="kv kv-left"></div>
+      <div class="actions">
+        <button type="button" class="btn" data-action="persist">Yêu cầu lưu trữ bền vững</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Cài lên màn hình chính</h2>
+      <div id="install-status" class="kv kv-left"></div>
+      <div class="actions"><button type="button" class="btn primary" id="install-btn" data-action="install" hidden>Cài đặt PRINT COST 3D</button></div>
+      <details>
+        <summary>iPhone / iPad (Safari)</summary>
+        <ol>
+          <li>Mở địa chỉ web của app bằng <b>Safari</b> (app cần được đưa lên một địa chỉ https – xem file HUONG-DAN).</li>
+          <li>Bấm nút <b>Chia sẻ</b> (ô vuông có mũi tên lên) → <b>Thêm vào MH chính</b> → <b>Thêm</b>.</li>
+          <li>Mở app từ biểu tượng PRINT COST 3D <b>1 lần khi có mạng</b> để app tải đủ về máy. Sau đó dùng không cần Internet.</li>
+          <li>Luôn mở từ biểu tượng trên màn hình chính: dữ liệu của app này tách riêng với tab Safari. Xóa biểu tượng app là xóa dữ liệu → nhớ xuất file sao lưu.</li>
+        </ol>
+      </details>
+      <details>
+        <summary>Android (Chrome)</summary>
+        <ol>
+          <li>Mở địa chỉ web của app bằng Chrome.</li>
+          <li>Bấm nút <b>Cài đặt PRINT COST 3D</b> ở trên, hoặc menu ⋮ → <b>Cài đặt ứng dụng</b> / <b>Thêm vào màn hình chính</b>.</li>
+          <li>Mở app 1 lần khi có mạng; sau đó dùng offline.</li>
+        </ol>
+      </details>
+      <details>
+        <summary>Máy tính (Chrome / Edge)</summary>
+        <ol>
+          <li><b>Cách nhanh, không cần mạng:</b> bấm đúp file <code>index.html</code> trong thư mục <code>app</code>. Dữ liệu lưu trong trình duyệt đó – luôn mở bằng cùng một trình duyệt.</li>
+          <li><b>Cài như ứng dụng:</b> mở địa chỉ web của app → bấm biểu tượng cài đặt ở cuối thanh địa chỉ (hoặc nút ở trên) → app chạy cửa sổ riêng, dùng offline.</li>
+        </ol>
+      </details>
+    </div>
+
+    <div class="panel">
+      <h2>Dữ liệu</h2>
+      <div class="actions">
+        <button type="button" class="btn" data-action="reseed">Thêm lại máy in mặc định</button>
+        <button type="button" class="btn danger" data-action="wipe">Xóa toàn bộ dữ liệu…</button>
+      </div>
+    </div>
+
+    <p class="foot">PRINT COST 3D · phiên bản <span id="app-version"></span> · chạy hoàn toàn trên thiết bị, không gửi dữ liệu đi đâu.</p>
+  </section>
+</main>
+
+<dialog id="modal" aria-modal="true"></dialog>
+<dialog id="confirm" aria-modal="true"></dialog>
+<div id="toast" role="status" aria-live="polite" popover="manual"></div>
+<input type="file" id="import-file" accept=".json,application/json,text/plain" hidden>
+
+<script>
+/*!
+ * PRINT COST 3D – lõi tính toán giá thành (thuần JS, không phụ thuộc giao diện).
+ * Dùng được trong trình duyệt (window.PC3D_Calc) và Node (module.exports) để kiểm thử.
+ *
+ * Công thức (H = giờ in, G = gram nhựa, N = số lượng, w = % hao hụt):
+ *   Giá nhựa/gram = Giá mua lô / Khối lượng cuộn
+ *   Tiền nhựa     = G × (1 + w/100) × Giá nhựa/gram
+ *   Tiền điện     = Công suất(W) / 1000 × H × Giá điện(đ/kWh)
+ *   Khấu hao      = Giá máy / Tuổi thọ(giờ) × H
+ *   Hao mòn       = Đơn giá hao mòn(đ/giờ) × H
+ *   Nhân công     = Đơn giá công(đ/giờ) × H
+ *   Chi phí phụ   = Phụ phí(đ/sản phẩm) × số sản phẩm
+ *   A (không Cost) = Tiền nhựa + Tiền điện
+ *   B (có Cost)    = A + Khấu hao + Hao mòn + Nhân công + Chi phí phụ
+ *
+ * Làm tròn: từng khoản được làm tròn đến đồng, tổng = cộng các khoản đã làm tròn
+ * (bảng chi tiết luôn cộng khớp với tổng).
+ *   - Chế độ "1 sản phẩm": khoản/sp làm tròn trước, tổng = khoản/sp × N.
+ *   - Chế độ "cả mẻ": khoản của cả mẻ làm tròn; khoản/sp = làm tròn(khoản cả mẻ ÷ N).
+ */
+(function (root) {
+  'use strict';
+
+  var KEYS = ['filament', 'electricity', 'depreciation', 'wear', 'labor', 'extra'];
+  var KEYS_A = ['filament', 'electricity'];
+
+  function isNum(v) { return typeof v === 'number' && isFinite(v); }
+  function clean(v) { return Math.round(v * 1e6) / 1e6; }   // khử nhiễu dấu phẩy động
+  function roundVnd(v) { return Math.round(clean(v)); }       // làm tròn đến đồng
+
+  function nonNeg(errs, obj, key, label) {
+    if (!isNum(obj[key])) errs[key] = 'Nhập ' + label;
+    else if (obj[key] < 0) errs[key] = label + ' không được âm';
+  }
+
+  /** Kiểm tra thông số máy in. Trả về {} nếu hợp lệ, ngược lại {trường: thông báo}. */
+  function validatePrinter(p) {
+    var e = {};
+    if (!p) return { name: 'Chưa chọn máy in' };
+    if (!p.name || !String(p.name).trim()) e.name = 'Nhập tên máy in';
+    nonNeg(e, p, 'powerW', 'công suất');
+    nonNeg(e, p, 'elecPrice', 'giá điện');
+    nonNeg(e, p, 'machinePrice', 'giá mua máy');
+    if (!isNum(p.lifetimeHours)) e.lifetimeHours = 'Nhập tuổi thọ dự kiến';
+    else if (p.lifetimeHours <= 0) e.lifetimeHours = 'Tuổi thọ phải lớn hơn 0 giờ';
+    nonNeg(e, p, 'wearPerHour', 'chi phí hao mòn');
+    nonNeg(e, p, 'laborPerHour', 'đơn giá nhân công');
+    nonNeg(e, p, 'extraPerItem', 'phụ phí');
+    return e;
+  }
+
+  /** Kiểm tra lô nhựa. */
+  function validateBatch(b) {
+    var e = {};
+    if (!b) return { name: 'Chưa chọn lô nhựa' };
+    if (!b.type || !String(b.type).trim()) e.type = 'Nhập loại nhựa';
+    nonNeg(e, b, 'price', 'giá mua');
+    if (!isNum(b.weight)) e.weight = 'Nhập khối lượng cuộn';
+    else if (b.weight <= 0) e.weight = 'Khối lượng phải lớn hơn 0 gram';
+    return e;
+  }
+
+  /** Kiểm tra thông tin lần in. */
+  function validateJob(j) {
+    var e = {};
+    if (!isNum(j.hours)) e.hours = 'Nhập thời gian in';
+    else if (j.hours <= 0) e.hours = 'Thời gian in phải lớn hơn 0';
+    if (!isNum(j.grams)) e.grams = 'Nhập khối lượng nhựa';
+    else if (j.grams <= 0) e.grams = 'Khối lượng nhựa phải lớn hơn 0';
+    if (!isNum(j.qty)) e.qty = 'Nhập số lượng';
+    else if (j.qty < 1 || Math.floor(j.qty) !== j.qty) e.qty = 'Số lượng phải là số nguyên từ 1 trở lên';
+    var w = isNum(j.wastePct) ? j.wastePct : 0;
+    if (j.wastePct != null && !isNum(j.wastePct)) e.wastePct = 'Tỷ lệ hao hụt không hợp lệ';
+    else if (w < 0 || w > 500) e.wastePct = 'Hao hụt phải từ 0 đến 500%';
+    if (j.mode !== 'item' && j.mode !== 'batch') e.mode = 'Chọn cách nhập';
+    return e;
+  }
+
+  function firstMsg(o) { for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) return o[k]; return ''; }
+  function isEmpty(o) { return !firstMsg(o); }
+
+  function sums(o) {
+    o.totalA = o.filament + o.electricity;
+    o.totalB = o.totalA + o.depreciation + o.wear + o.labor + o.extra;
+    o.diff = o.totalB - o.totalA;
+    return o;
+  }
+
+  /**
+   * Tính giá thành.
+   * job = { printer, batch, hours, grams, qty, mode: 'item'|'batch', wastePct }
+   * Trả về { ok:false, errors } hoặc { ok:true, item, total, exact, pricePerGram, ... }
+   */
+  function compute(job) {
+    var errors = {};
+    var pe = validatePrinter(job.printer), be = validateBatch(job.batch), je = validateJob(job);
+    if (!isEmpty(pe)) errors.printer = 'Thông số máy in chưa hợp lệ: ' + firstMsg(pe);
+    if (!isEmpty(be)) errors.batch = 'Thông tin lô nhựa chưa hợp lệ: ' + firstMsg(be);
+    for (var k in je) errors[k] = je[k];
+    if (!isEmpty(errors)) return { ok: false, errors: errors };
+
+    var p = job.printer, b = job.batch;
+    var H = job.hours, G = job.grams, N = job.qty;
+    var w = isNum(job.wastePct) ? job.wastePct : 0;
+    var batchMode = job.mode === 'batch';
+    var units = batchMode ? N : 1;                // số sản phẩm ứng với thời gian/nhựa đã nhập
+    var ppg = b.price / b.weight;                 // đ/gram
+    var gramsUsed = G * (1 + w / 100);            // nhựa thực tiêu hao cho phần đã nhập
+
+    var exact = {
+      filament: gramsUsed * ppg,
+      electricity: p.powerW / 1000 * H * p.elecPrice,
+      depreciation: p.machinePrice / p.lifetimeHours * H,
+      wear: p.wearPerHour * H,
+      labor: p.laborPerHour * H,
+      extra: p.extraPerItem * units
+    };
+
+    var item = {}, total = {};
+    KEYS.forEach(function (key) {
+      if (batchMode) {
+        total[key] = roundVnd(exact[key]);
+        item[key] = roundVnd(exact[key] / N);
+      } else {
+        item[key] = roundVnd(exact[key]);
+        total[key] = item[key] * N;
+      }
+    });
+    sums(item);
+    sums(total);
+
+    return {
+      ok: true,
+      pricePerGram: ppg,
+      pricePerKg: ppg * 1000,
+      gramsUsed: gramsUsed,                                 // theo phần đã nhập (1 sp hoặc cả mẻ)
+      gramsUsedTotal: batchMode ? gramsUsed : gramsUsed * N,
+      gramsPerItem: batchMode ? gramsUsed / N : gramsUsed,
+      hoursTotal: batchMode ? H : H * N,
+      exact: exact,
+      item: item,
+      total: total,
+      diffPct: total.totalA > 0 ? (total.totalB - total.totalA) / total.totalA * 100 : null
+    };
+  }
+
+  /** Chi phí 1 giờ máy chạy (chưa gồm nhựa và phụ phí/sp). */
+  function machineHourCost(p) {
+    if (!isEmpty(validatePrinter(p))) return null;
+    return {
+      electricity: p.powerW / 1000 * p.elecPrice,
+      depreciation: p.machinePrice / p.lifetimeHours,
+      wear: p.wearPerHour,
+      labor: p.laborPerHour,
+      total: p.powerW / 1000 * p.elecPrice + p.machinePrice / p.lifetimeHours + p.wearPerHour + p.laborPerHour
+    };
+  }
+
+  var api = {
+    KEYS: KEYS,
+    KEYS_A: KEYS_A,
+    compute: compute,
+    validatePrinter: validatePrinter,
+    validateBatch: validateBatch,
+    validateJob: validateJob,
+    machineHourCost: machineHourCost,
+    roundVnd: roundVnd,
+    isEmpty: isEmpty,
+    firstMsg: firstMsg
+  };
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.PC3D_Calc = api;
+})(typeof self !== 'undefined' ? self : this);
+</script>
+<script>
+/*!
+ * PRINT COST 3D – lớp lưu trữ trên thiết bị.
+ * Ưu tiên IndexedDB (lâu dài). Nếu trình duyệt chặn IndexedDB (VD: chế độ xem trước, ẩn danh),
+ * tự chuyển sang localStorage, cuối cùng là bộ nhớ tạm – giao diện sẽ cảnh báo rõ khi đó.
+ */
+(function (root) {
+  'use strict';
+
+  var DB_NAME = 'printcost3d';
+  var DB_VERSION = 1;
+  var STORES = ['printers', 'batches', 'quotes', 'meta'];
+  var LS_PREFIX = 'printcost3d:';
+
+  var api = { mode: 'none', error: '', STORES: STORES };
+  var idb = null;
+  var mem = {};
+  STORES.forEach(function (s) { mem[s] = {}; });
+
+  function clone(v) { return JSON.parse(JSON.stringify(v)); }
+
+  function openIDB() {
+    return new Promise(function (resolve, reject) {
+      var settled = false;
+      var timer = setTimeout(function () {
+        if (!settled) { settled = true; reject(new Error('IndexedDB không phản hồi')); }
+      }, 5000);
+      function done(db) {
+        if (settled) { try { db.close(); } catch (e) { /* bỏ qua */ } return; }
+        settled = true; clearTimeout(timer); resolve(db);
+      }
+      function fail(err) {
+        if (settled) return;
+        settled = true; clearTimeout(timer); reject(err || new Error('Không mở được IndexedDB'));
+      }
+      try {
+        if (!root.indexedDB) return fail(new Error('Trình duyệt không hỗ trợ IndexedDB'));
+        var req = root.indexedDB.open(DB_NAME, DB_VERSION);
+        req.onupgradeneeded = function () {
+          var db = req.result;
+          STORES.forEach(function (s) {
+            if (!db.objectStoreNames.contains(s)) db.createObjectStore(s, { keyPath: 'id' });
+          });
+        };
+        req.onsuccess = function () {
+          var db = req.result;
+          db.onversionchange = function () { try { db.close(); } catch (e) { /* bỏ qua */ } idb = null; };
+          db.onclose = function () { idb = null; };   // hệ điều hành đóng kết nối → mở lại ở lần sau
+          done(db);
+        };
+        req.onerror = function () { fail(req.error); };
+      } catch (e) { fail(e); }
+    });
+  }
+
+  function getIDB() {
+    if (idb) return Promise.resolve(idb);
+    return openIDB().then(function (db) { idb = db; return db; });
+  }
+
+  /** Chạy một giao dịch; chỉ resolve khi dữ liệu đã được ghi xong (oncomplete). */
+  function tx(stores, mode, work) {
+    return getIDB().then(function (db) {
+      return new Promise(function (resolve, reject) {
+        var t;
+        try { t = db.transaction(stores, mode, { durability: 'strict' }); }
+        catch (e) {
+          try { t = db.transaction(stores, mode); } catch (e2) { idb = null; return reject(e2); }
+        }
+        var map = {};
+        stores.forEach(function (s) { map[s] = t.objectStore(s); });
+        var ret;
+        try { ret = work(map); } catch (e) { try { t.abort(); } catch (x) { /* bỏ qua */ } return reject(e); }
+        t.oncomplete = function () {
+          var isReq = ret && typeof ret === 'object' && 'readyState' in ret && 'result' in ret;
+          resolve(isReq ? ret.result : ret);
+        };
+        t.onerror = function () { reject(t.error || new Error('Lỗi ghi dữ liệu')); };
+        t.onabort = function () { reject(t.error || new Error('Giao dịch bị hủy')); };
+      });
+    });
+  }
+
+  function lsRead(store) {
+    var raw = root.localStorage.getItem(LS_PREFIX + store);
+    return raw ? JSON.parse(raw) : {};
+  }
+  function lsWrite(store, obj) { root.localStorage.setItem(LS_PREFIX + store, JSON.stringify(obj)); }
+  function bag(store) { return api.mode === 'local' ? lsRead(store) : mem[store]; }
+  function saveBag(store, obj) { if (api.mode === 'local') lsWrite(store, obj); else mem[store] = obj; }
+  function sync(fn) {
+    try { return Promise.resolve(fn()); } catch (e) { return Promise.reject(e); }
+  }
+
+  /** Khởi tạo: thử IndexedDB (kèm ghi/đọc thử), lỗi thì chuyển dự phòng. */
+  api.init = function () {
+    return getIDB()
+      .then(function () {
+        return tx(['meta'], 'readwrite', function (m) { m.meta.put({ id: '_probe', t: Date.now() }); });
+      })
+      .then(function () { api.mode = 'idb'; })
+      .catch(function (err) {
+        idb = null;
+        api.error = (err && (err.message || err.name)) || String(err);
+        try {
+          var k = LS_PREFIX + '_probe';
+          root.localStorage.setItem(k, '1');
+          root.localStorage.removeItem(k);
+          api.mode = 'local';
+        } catch (e) {
+          api.mode = 'memory';
+        }
+      })
+      .then(function () { return api.mode; });
+  };
+
+  api.getAll = function (store) {
+    if (api.mode === 'idb') {
+      return tx([store], 'readonly', function (m) { return m[store].getAll(); })
+        .then(function (r) { return r || []; });
+    }
+    return sync(function () {
+      var o = bag(store);
+      return Object.keys(o).map(function (k) { return o[k]; });
+    });
+  };
+
+  api.get = function (store, id) {
+    if (api.mode === 'idb') return tx([store], 'readonly', function (m) { return m[store].get(id); });
+    return sync(function () { var o = bag(store); return o[id] ? clone(o[id]) : undefined; });
+  };
+
+  api.put = function (store, rec) {
+    var r = clone(rec);
+    if (api.mode === 'idb') return tx([store], 'readwrite', function (m) { m[store].put(r); }).then(function () { return r; });
+    return sync(function () { var o = bag(store); o[r.id] = r; saveBag(store, o); return r; });
+  };
+
+  api.del = function (store, id) {
+    if (api.mode === 'idb') return tx([store], 'readwrite', function (m) { m[store].delete(id); });
+    return sync(function () { var o = bag(store); delete o[id]; saveBag(store, o); });
+  };
+
+  /**
+   * Ghi nhiều kho trong MỘT giao dịch.
+   * data = { printers:[...], batches:[...], quotes:[...], meta:[...] }
+   * replace = true: xóa sạch các kho có trong data trước khi ghi.
+   */
+  api.writeAll = function (data, replace) {
+    var stores = STORES.filter(function (s) { return Array.isArray(data[s]); });
+    if (!stores.length) return Promise.resolve();
+    var copy = {};
+    stores.forEach(function (s) { copy[s] = clone(data[s]); });
+    if (api.mode === 'idb') {
+      return tx(stores, 'readwrite', function (m) {
+        stores.forEach(function (s) {
+          if (replace) m[s].clear();
+          copy[s].forEach(function (rec) { m[s].put(rec); });
+        });
+      });
+    }
+    return sync(function () {
+      stores.forEach(function (s) {
+        var o = replace ? {} : bag(s);
+        copy[s].forEach(function (rec) { o[rec.id] = rec; });
+        saveBag(s, o);
+      });
+    });
+  };
+
+  api.clearAll = function () {
+    var empty = {};
+    STORES.forEach(function (s) { empty[s] = []; });
+    return api.writeAll(empty, true);
+  };
+
+  root.PC3D_DB = api;
+})(typeof self !== 'undefined' ? self : this);
+</script>
+<script>
+/*!
+ * PRINT COST 3D – giao diện & điều khiển.
+ * Không dùng thư viện ngoài, không cần Internet. Dữ liệu lưu qua PC3D_DB (IndexedDB).
+ */
+(function () {
+  'use strict';
+
+  var APP_VERSION = '1.0.1';
+  var Calc = window.PC3D_Calc;
+  var DB = window.PC3D_DB;
+
+  /* =========================================================
+   * TIỆN ÍCH
+   * ======================================================= */
+  function $(sel, el) { return (el || document).querySelector(sel); }
+  function $$(sel, el) { return Array.prototype.slice.call((el || document).querySelectorAll(sel)); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function uid() { return Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10); }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function group(digits) { return String(digits).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+  function isNum(v) { return typeof v === 'number' && isFinite(v); }
+
+  /** 1234567 → "1.234.567" */
+  function fmtInt(n) {
+    if (!isNum(n)) return '—';
+    var v = Math.round(n);
+    return (v < 0 ? '−' : '') + group(String(Math.abs(v)));
+  }
+  /** 3.5 → "3,5" ; 1250.75 → "1.250,75" */
+  function fmtDec(n, maxFrac) {
+    if (!isNum(n)) return '—';
+    var d = maxFrac == null ? 2 : maxFrac;
+    var s = Math.abs(n).toFixed(d).split('.');
+    var frac = (s[1] || '').replace(/0+$/, '');
+    var neg = n < 0 && Number(Math.abs(n).toFixed(d)) !== 0;
+    return (neg ? '−' : '') + group(s[0]) + (frac ? ',' + frac : '');
+  }
+  function vnd(n) { return fmtInt(n) + ' đ'; }
+  function plus(n) { return (n > 0 ? '+' : '') + fmtInt(n); }
+
+  function todayISO() { var d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function toDate(s) {
+    if (!s) return null;
+    var d = new Date(/^\d{4}-\d{2}-\d{2}$/.test(s) ? s + 'T00:00:00' : s);
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function fmtDate(s) { var d = toDate(s); return d ? pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear() : ''; }
+  function fmtDateShort(s) { var d = toDate(s); return d ? pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + String(d.getFullYear()).slice(2) : ''; }
+  function fmtDateTime(s) { var d = toDate(s); return d ? fmtDate(s) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) : ''; }
+  function fmtDuration(h) {
+    if (!isNum(h)) return '—';
+    var m = Math.round(h * 60), hh = Math.floor(m / 60), mm = m % 60;
+    if (!hh) return mm + ' phút';
+    return hh + ' giờ' + (mm ? ' ' + mm + ' phút' : '');
+  }
+
+  /**
+   * Đọc số người dùng nhập: chấp nhận "2,5" và "2.5"; "1.250" hiểu là 1250 (dấu chấm ngăn nghìn);
+   * "1.250,5" hiểu là 1250,5. Trả về NaN nếu không hợp lệ.
+   */
+  function parseNum(s) {
+    var t = String(s == null ? '' : s).trim().replace(/\s+/g, '');
+    if (!t) return NaN;
+    if (t.indexOf(',') >= 0) t = t.replace(/\./g, '').replace(',', '.');
+    else if (/^[1-9]\d{0,2}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, '');
+    if (!/^(\d+\.?\d*|\.\d+)$/.test(t)) return NaN;
+    return Number(t);
+  }
+  /** Ô số nguyên (tiền, gram cuộn…): bỏ mọi ký tự không phải số. */
+  function parseIntDigits(s) {
+    var d = String(s == null ? '' : s).replace(/\D/g, '');
+    return d ? Number(d) : NaN;
+  }
+  function setInt(inp, n) { inp.value = isNum(n) ? group(String(Math.round(Math.abs(n)))) : ''; }
+  function setDec(inp, n, frac) { inp.value = isNum(n) ? fmtDec(n, frac == null ? 4 : frac) : ''; }
+
+  function norm(s) {
+    return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
+  }
+  function validHex(h) { return typeof h === 'string' && /^#[0-9a-fA-F]{6}$/.test(h) ? h : ''; }
+  function findById(arr, id) { for (var i = 0; i < arr.length; i++) if (arr[i].id === id) return arr[i]; return null; }
+  function upsert(arr, rec) {
+    for (var i = 0; i < arr.length; i++) if (arr[i].id === rec.id) { arr[i] = rec; return; }
+    arr.push(rec);
+  }
+  function pick(o, fields) {
+    var r = {};
+    fields.forEach(function (f) { if (o && o[f] !== undefined) r[f] = o[f]; });
+    return r;
+  }
+  function kv(label, value) { return '<span>' + esc(label) + '</span><b>' + esc(value) + '</b>'; }
+
+  /* =========================================================
+   * TRẠNG THÁI & MẶC ĐỊNH
+   * ======================================================= */
+  var P_FIELDS = ['id', 'name', 'note', 'powerW', 'elecPrice', 'machinePrice', 'lifetimeHours', 'wearPerHour', 'laborPerHour', 'extraPerItem'];
+  var B_FIELDS = ['id', 'name', 'type', 'color', 'colorHex', 'price', 'weight', 'date', 'note'];
+  var LINE_LABELS = {
+    filament: 'Tiền nhựa', electricity: 'Tiền điện', depreciation: 'Khấu hao máy',
+    wear: 'Hao mòn / bảo trì', labor: 'Nhân công', extra: 'Chi phí phụ'
+  };
+  var DEFAULT_SETTINGS = {
+    id: 'settings', elecPrice: 3000, wastePct: 5, lastPrinterId: '', lastBatchId: '',
+    lastMode: 'item', seeded: false, lastBackupAt: ''
+  };
+  var SAMPLE_NOTE = 'Thông số mẫu (ước tính) – hãy sửa theo máy thực tế của bạn.';
+  var DEFAULT_PRINTERS = [
+    { name: 'Bambu Lab A1 mini', powerW: 70, machinePrice: 5500000, lifetimeHours: 5000, wearPerHour: 1000 },
+    { name: 'Bambu Lab A1', powerW: 110, machinePrice: 9000000, lifetimeHours: 5000, wearPerHour: 1200 },
+    { name: 'Bambu Lab P1S', powerW: 130, machinePrice: 16000000, lifetimeHours: 6000, wearPerHour: 1500 },
+    { name: 'Creality Ender-3 V3 SE', powerW: 120, machinePrice: 4500000, lifetimeHours: 3000, wearPerHour: 1000 }
+  ];
+  var TYPES = ['PLA', 'PLA+', 'PLA Matte', 'PLA Silk', 'PETG', 'ABS', 'ASA', 'TPU', 'PLA-CF', 'PETG-CF', 'PA (Nylon)', 'PC'];
+  var COLOR_GUESS = [
+    [/xanh (la|luc)|green/, '#16a34a'], [/xanh ngoc|teal|cyan/, '#14b8a6'], [/xanh|blue|navy/, '#1d4ed8'],
+    [/trong|clear|transparent/, '#dbeafe'], [/trang|white/, '#f5f5f5'], [/\bden\b|black/, '#1f1f1f'],
+    [/\bdo\b|red/, '#d62828'], [/vang|yellow|gold/, '#facc15'], [/\bcam\b|orange/, '#f97316'],
+    [/hong|pink/, '#ec4899'], [/\btim\b|purple|violet/, '#7c3aed'], [/xam|\bghi\b|grey|gray/, '#9ca3af'],
+    [/nau|brown/, '#8b5a2b'], [/bac|silver/, '#c0c0c0'], [/\bgo\b|wood/, '#b08050'], [/kem|beige/, '#e8dcc0']
+  ];
+
+  var S = {
+    printers: [], batches: [], quotes: [],
+    settings: null,
+    edit: null,          // { quote, asNew } khi đang sửa / dùng lại báo giá
+    last: null,          // kết quả vừa tính { job, res, printer, batch }
+    stale: false,
+    saved: false,
+    view: 'total',
+    modalView: 'total',
+    openQuoteId: null,
+    pendingImport: null,
+    installEvt: null,
+    persistAsked: false
+  };
+
+  function makeDefaultPrinters() {
+    var t = Date.now();
+    return DEFAULT_PRINTERS.map(function (d, i) {
+      var ts = new Date(t + i).toISOString();
+      return {
+        id: uid(), name: d.name, note: SAMPLE_NOTE, powerW: d.powerW, elecPrice: S.settings.elecPrice,
+        machinePrice: d.machinePrice, lifetimeHours: d.lifetimeHours, wearPerHour: d.wearPerHour,
+        laborPerHour: 0, extraPerItem: 0, createdAt: ts, updatedAt: ts
+      };
+    });
+  }
+  function sortedPrinters() {
+    return S.printers.slice().sort(function (a, b) { return String(a.createdAt).localeCompare(String(b.createdAt)); });
+  }
+  function sortedBatches() {
+    return S.batches.slice().sort(function (a, b) {
+      return String(b.date || '').localeCompare(String(a.date || '')) || String(b.createdAt).localeCompare(String(a.createdAt));
+    });
+  }
+  function sortedQuotes() {
+    return S.quotes.slice().sort(function (a, b) { return String(b.createdAt).localeCompare(String(a.createdAt)); });
+  }
+  function saveSettings() { return DB.put('meta', S.settings).catch(function (e) { console.warn(e); }); }
+  function saveError(err) {
+    console.error(err);
+    toast('Lỗi lưu dữ liệu: ' + ((err && (err.message || err.name)) || err), 'err');
+  }
+  function askPersist(force) {
+    if (!navigator.storage || !navigator.storage.persist) return Promise.resolve(null);
+    if (S.persistAsked && !force) return Promise.resolve(null);
+    S.persistAsked = true;
+    return navigator.storage.persisted()
+      .then(function (p) { return p || navigator.storage.persist(); })
+      .catch(function () { return null; });
+  }
+
+  function batchLabel(b) { return (b && (b.name || [b.type, b.color].filter(Boolean).join(' '))) || 'Lô nhựa'; }
+  function perKg(b) { return b && b.weight > 0 ? b.price / b.weight * 1000 : NaN; }
+  function dotHTML(b, cls) {
+    var h = b && validHex(b.colorHex);
+    return h ? '<i class="dot' + (cls ? ' ' + cls : '') + '" style="background:' + h + '"></i>' : '';
+  }
+  function guessHex(colorText) {
+    var t = norm(colorText);
+    for (var i = 0; i < COLOR_GUESS.length; i++) if (COLOR_GUESS[i][0].test(t)) return COLOR_GUESS[i][1];
+    return '';
+  }
+
+  /* =========================================================
+   * HỘP THOẠI & THÔNG BÁO
+   * ======================================================= */
+  function dlgOpen(d) {
+    if (typeof d.showModal === 'function') { if (!d.open) d.showModal(); }
+    else { d.classList.add('fallback'); d.setAttribute('open', ''); }
+  }
+  function dlgClose(d) {
+    if (typeof d.close === 'function') { if (d.open) d.close(); }
+    else d.removeAttribute('open');
+  }
+  var modal = null;
+  function openModal(html, onMount) {
+    modal.innerHTML = '<div class="modal-card">' + html + '</div>';
+    dlgOpen(modal);
+    var card = modal.querySelector('.modal-card');
+    card.scrollTop = 0;
+    if (onMount) onMount(card);
+  }
+  function closeModal() {
+    dlgClose(modal);
+    modal.innerHTML = '';
+    S.openQuoteId = null;
+  }
+  function confirmBox(title, msgHTML, okText, danger) {
+    return new Promise(function (resolve) {
+      var d = $('#confirm');
+      d.innerHTML = '<div class="modal-card small"><h2>' + esc(title) + '</h2><p>' + msgHTML + '</p>' +
+        '<div class="actions end"><button type="button" class="btn ghost" data-v="0">Hủy</button>' +
+        '<button type="button" class="btn ' + (danger ? 'danger solid' : 'primary') + '" data-v="1">' + esc(okText || 'Đồng ý') + '</button></div></div>';
+      var finished = false;
+      function finish(v) {
+        if (finished) return;
+        finished = true;
+        dlgClose(d);
+        d.innerHTML = '';
+        resolve(v);
+      }
+      $$('button[data-v]', d).forEach(function (b) {
+        b.addEventListener('click', function (ev) { ev.stopPropagation(); finish(b.getAttribute('data-v') === '1'); });
+      });
+      d.oncancel = function (e) { e.preventDefault(); finish(false); };
+      d.onclick = function (e) { if (e.target === d) finish(false); };
+      dlgOpen(d);
+    });
+  }
+  var toastTimer = null;
+  function toast(msg, kind) {
+    var t = $('#toast');
+    clearTimeout(toastTimer);
+    t.textContent = msg;
+    t.className = kind || '';
+    if (typeof t.showPopover === 'function') {
+      try { if (t.matches(':popover-open')) t.hidePopover(); t.showPopover(); } catch (e) { /* bỏ qua */ }
+    }
+    requestAnimationFrame(function () { requestAnimationFrame(function () { t.classList.add('show'); }); });
+    toastTimer = setTimeout(function () {
+      t.classList.remove('show');
+      setTimeout(function () {
+        if (typeof t.hidePopover === 'function' && !t.classList.contains('show')) {
+          try { if (t.matches(':popover-open')) t.hidePopover(); } catch (e) { /* bỏ qua */ }
+        }
+      }, 260);
+    }, kind === 'err' ? 3800 : 2600);
+  }
+  function emptyHTML(text, btnHTML) {
+    return '<div class="panel empty"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10l19 11-19 11-19-11z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M13 21v22l19 11V32M51 21v22L32 54" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg><p>' + text + '</p>' + (btnHTML || '') + '</div>';
+  }
+
+  /* ---------- lỗi nhập liệu ---------- */
+  function clearErrors(scope) {
+    $$('[data-err]', scope).forEach(function (e) { e.textContent = ''; });
+    $$('.has-err', scope).forEach(function (f) { f.classList.remove('has-err'); });
+  }
+  function showErrors(scope, errs) {
+    var first = null;
+    Object.keys(errs).forEach(function (k) {
+      var el = scope.querySelector('[data-err="' + k + '"]');
+      if (!el) return;
+      el.textContent = errs[k];
+      var f = el.closest('.field');
+      if (f) { f.classList.add('has-err'); if (!first) first = f; }
+    });
+    if (first) first.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    return first;
+  }
+  function clearFieldErr(input) {
+    var f = input.closest && input.closest('.field.has-err');
+    if (!f) return;
+    f.classList.remove('has-err');
+    $$('[data-err]', f).forEach(function (e) { e.textContent = ''; });
+  }
+
+  /* =========================================================
+   * ĐIỀU HƯỚNG
+   * ======================================================= */
+  var ROUTES = { 'tinh-gia': 'calc', 'may-in': 'printers', 'nhua': 'filaments', 'lich-su': 'history', 'cai-dat': 'settings' };
+  var PAGE_HASH = { calc: '#/tinh-gia', printers: '#/may-in', filaments: '#/nhua', history: '#/lich-su', settings: '#/cai-dat' };
+  var currentPage = '';
+  function route() {
+    var page = ROUTES[location.hash.replace(/^#\/?/, '')] || 'calc';
+    if (page !== currentPage) {
+      $$('.page').forEach(function (p) { p.hidden = p.id !== 'page-' + page; });
+      $$('#nav a').forEach(function (a) {
+        var on = a.getAttribute('data-page') === page;
+        a.classList.toggle('active', on);
+        if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+      });
+      currentPage = page;
+      window.scrollTo(0, 0);
+    }
+    if (page === 'settings') renderSettings();
+  }
+  function go(page) {
+    if (location.hash !== PAGE_HASH[page]) location.hash = PAGE_HASH[page];
+    else route();
+  }
+
+  /* =========================================================
+   * TRANG TÍNH GIÁ
+   * ======================================================= */
+  function getMode() { var r = $('input[name=mode]:checked'); return r ? r.value : 'item'; }
+  function setMode(m) {
+    $$('input[name=mode]').forEach(function (r) { r.checked = r.value === m; });
+    updateModeHint();
+  }
+  function updateModeHint() {
+    $('#mode-hint').textContent = getMode() === 'batch'
+      ? 'Nhập TỔNG thời gian và TỔNG nhựa của cả mẻ (như slicer báo cho cả bàn in); app chia đều cho số sản phẩm.'
+      : 'Nhập thời gian và nhựa của 1 sản phẩm; app nhân theo số lượng.';
+  }
+
+  function currentPrinter() {
+    var v = $('#f-printer').value;
+    if (v === '__snap__') return S.edit ? S.edit.quote.printer : null;
+    return findById(S.printers, v);
+  }
+  function currentBatch() {
+    var v = $('#f-batch').value;
+    if (v === '__snap__') return S.edit ? S.edit.quote.batch : null;
+    return findById(S.batches, v);
+  }
+
+  function selectValue(sel, candidates) {
+    var vals = $$('option', sel).map(function (o) { return o.value; });
+    for (var i = 0; i < candidates.length; i++) {
+      if (candidates[i] && vals.indexOf(candidates[i]) >= 0) { sel.value = candidates[i]; return; }
+    }
+    sel.selectedIndex = 0;
+  }
+
+  /** Vẽ lại 2 ô chọn máy in / lô nhựa. force = { printer, batch, noStale } */
+  function renderSelects(force) {
+    force = force || {};
+    var ps = $('#f-printer'), bs = $('#f-batch');
+    var prevP = ps.value, prevB = bs.value;
+
+    var html = '';
+    if (S.edit) html += '<option value="__snap__">📌 ' + esc(S.edit.quote.printer.name) + ' (theo báo giá)</option>';
+    sortedPrinters().forEach(function (p) { html += '<option value="' + esc(p.id) + '">' + esc(p.name) + '</option>'; });
+    ps.innerHTML = html || '<option value="">— Chưa có máy in, bấm ＋ để thêm —</option>';
+    selectValue(ps, [force.printer, prevP, S.settings.lastPrinterId]);
+
+    html = '';
+    if (S.edit) {
+      var sb = S.edit.quote.batch;
+      html += '<option value="__snap__">📌 ' + esc(batchLabel(sb)) + ' · ' + fmtInt(perKg(sb)) + 'đ/kg (theo báo giá)</option>';
+    }
+    var keep = force.batch || prevB;
+    sortedBatches().forEach(function (b) {
+      if (b.hidden && b.id !== keep) return;
+      html += '<option value="' + esc(b.id) + '">' + esc(batchLabel(b)) + ' · ' + fmtInt(perKg(b)) + 'đ/kg' +
+        (b.date ? ' · ' + fmtDateShort(b.date) : '') + (b.hidden ? ' (đã ẩn)' : '') + '</option>';
+    });
+    bs.innerHTML = html || '<option value="">— Chưa có lô nhựa, bấm ＋ để thêm —</option>';
+    selectValue(bs, [force.batch, prevB, S.settings.lastBatchId]);
+
+    if (!force.noStale && (ps.value !== prevP || bs.value !== prevB)) markStale();
+    updateInfoLines();
+  }
+
+  function updateInfoLines() {
+    var p = currentPrinter(), b = currentBatch();
+    var snapP = $('#f-printer').value === '__snap__', snapB = $('#f-batch').value === '__snap__';
+    var pi = $('#printer-info'), bi = $('#batch-info');
+    if (p) {
+      var hc = Calc.machineHourCost(p);
+      pi.innerHTML = '<span>' + fmtDec(p.powerW, 1) + ' W · điện ' + fmtInt(p.elecPrice) + ' đ/kWh · máy chạy ≈ <b>' +
+        (hc ? fmtInt(hc.total) : '—') + ' đ/giờ</b>' + (p.extraPerItem ? ' · phụ phí ' + fmtInt(p.extraPerItem) + ' đ/sp' : '') + '</span>' +
+        (snapP ? '' : '<button type="button" class="lnk" data-action="edit-printer" data-from="calc" data-id="' + esc(p.id) + '">Sửa</button>');
+    } else {
+      pi.textContent = S.printers.length ? '' : 'Chưa có máy in nào — bấm ＋ để thêm.';
+    }
+    if (b) {
+      bi.innerHTML = '<span>' + dotHTML(b, 'sm') + ' ' + esc(b.type) + (b.color ? ' · ' + esc(b.color) : '') + ' · ' + vnd(b.price) + ' / ' +
+        fmtDec(b.weight, 1) + ' g = <b>' + fmtDec(b.price / b.weight, 2) + ' đ/g</b>' + (b.date ? ' · mua ' + fmtDate(b.date) : '') + '</span>' +
+        (snapB ? '' : '<button type="button" class="lnk" data-action="edit-batch" data-from="calc" data-id="' + esc(b.id) + '">Sửa</button>');
+    } else {
+      bi.textContent = S.batches.length ? '' : 'Chưa có lô nhựa nào — bấm ＋ để thêm lô đầu tiên.';
+    }
+  }
+
+  function readJob() {
+    var errs = {};
+    var hRaw = $('#f-hours').value.trim(), mRaw = $('#f-mins').value.trim();
+    var h = hRaw ? parseNum(hRaw) : 0, m = mRaw ? parseNum(mRaw) : 0;
+    var hours = NaN;
+    if (hRaw || mRaw) {
+      if (isNaN(h) || isNaN(m)) errs.hours = 'Giờ / phút không hợp lệ';
+      else hours = h + m / 60;
+    }
+    var wRaw = $('#f-waste').value.trim();
+    var job = {
+      printer: currentPrinter(),
+      batch: currentBatch(),
+      hours: hours, h: h, m: m,
+      grams: parseNum($('#f-grams').value),
+      qty: parseIntDigits($('#f-qty').value),
+      mode: getMode(),
+      wastePct: wRaw ? parseNum(wRaw) : 0
+    };
+    if (!job.printer) errs.printer = 'Chọn hoặc thêm máy in';
+    if (!job.batch) errs.batch = 'Chọn hoặc thêm lô nhựa';
+    return { job: job, errs: errs };
+  }
+
+  function doCalc() {
+    var form = $('#calc-form');
+    clearErrors(form);
+    var rj = readJob();
+    var res = Calc.compute(rj.job);
+    var errs = Object.assign({}, res.ok ? {} : res.errors, rj.errs);
+    if (Object.keys(errs).length) {
+      showErrors(form, errs);
+      toast('Kiểm tra lại các ô được đánh dấu đỏ', 'err');
+      return false;
+    }
+    S.last = { job: rj.job, res: res, printer: pick(rj.job.printer, P_FIELDS), batch: pick(rj.job.batch, B_FIELDS) };
+    S.stale = false;
+    S.saved = false;
+    renderCalcResult();
+    $('#result-empty').hidden = true;
+    var r = $('#result');
+    r.hidden = false;
+    r.classList.remove('stale');
+    if (window.innerWidth < 860) r.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return true;
+  }
+
+  function markStale() {
+    if (!S.last || S.stale) return;
+    S.stale = true;
+    $('#result').classList.add('stale');
+    $$('#save-actions button').forEach(function (b) { b.disabled = true; });
+  }
+
+  function saveButtonsHTML() {
+    if (S.saved) {
+      return '<span class="saved-mark">✓ Đã lưu vào lịch sử</span><a class="btn sm" href="#/lich-su">Xem lịch sử</a>';
+    }
+    if (S.edit && !S.edit.asNew) {
+      return '<button type="button" class="btn primary" data-action="save-quote" data-mode="update">Cập nhật báo giá</button>' +
+        '<button type="button" class="btn" data-action="save-quote" data-mode="new">Lưu thành báo giá mới</button>' +
+        '<button type="button" class="btn ghost" data-action="cancel-edit">Hủy sửa</button>';
+    }
+    return '<button type="button" class="btn primary" data-action="save-quote" data-mode="new">Lưu báo giá</button>' +
+      (S.edit ? '<button type="button" class="btn ghost" data-action="cancel-edit">Hủy</button>' : '');
+  }
+
+  function renderCalcResult() {
+    var L = S.last;
+    if (!L) return;
+    var c = {
+      name: $('#f-name').value.trim() || 'Sản phẩm chưa đặt tên',
+      job: L.job, printer: L.printer, batch: L.batch, item: L.res.item, total: L.res.total
+    };
+    $('#result').innerHTML =
+      '<div class="banner warn stale-note">Thông tin đã thay đổi — bấm <b>TÍNH GIÁ THÀNH</b> để cập nhật kết quả.</div>' +
+      '<div class="res-body">' + resultHTML(c, S.view, 'c') + '</div>' +
+      '<div class="actions" id="save-actions">' + saveButtonsHTML() + '</div>';
+    if (S.stale) markStaleButtons();
+  }
+  function markStaleButtons() { $$('#save-actions button').forEach(function (b) { b.disabled = true; }); }
+
+  /** Khối kết quả (dùng chung cho trang tính giá và chi tiết báo giá). */
+  function resultHTML(c, view, scope) {
+    var j = c.job, p = c.printer, b = c.batch, N = j.qty, batchMode = j.mode === 'batch';
+    var itemView = view === 'item' && N > 1;
+    var v = itemView ? c.item : c.total;
+    var t = c.total, it = c.item;
+    var H = j.hours, w = j.wastePct || 0;
+    var gUsed = j.grams * (1 + w / 100);
+    var ppg = b.price / b.weight;
+    var suf = '';
+    if (N > 1) {
+      if (!batchMode && !itemView) suf = ' × ' + N + ' sp';
+      if (batchMode && itemView) suf = ' ÷ ' + N + ' sp';
+    }
+    var hs = fmtDec(H, 3) + ' h';
+    var fx = {
+      filament: fmtDec(gUsed, 2) + ' g' + (w ? ' (' + fmtDec(j.grams, 2) + ' g + ' + fmtDec(w, 2) + '%)' : '') + ' × ' + fmtDec(ppg, 2) + ' đ/g' + suf,
+      electricity: fmtDec(p.powerW / 1000, 3) + ' kW × ' + hs + ' × ' + fmtInt(p.elecPrice) + ' đ/kWh' + suf,
+      depreciation: fmtInt(p.machinePrice) + ' đ ÷ ' + fmtInt(p.lifetimeHours) + ' h × ' + hs + suf,
+      wear: fmtInt(p.wearPerHour) + ' đ/h × ' + hs + suf,
+      labor: fmtInt(p.laborPerHour) + ' đ/h × ' + hs + suf,
+      extra: fmtInt(p.extraPerItem) + ' đ/sp × ' + (itemView || N === 1 ? 1 : N) + ' sp'
+    };
+    var diff = t.totalB - t.totalA, diffItem = it.totalB - it.totalA;
+    var gPerItem = batchMode ? gUsed / N : gUsed, gTotal = batchMode ? gUsed : gUsed * N;
+    var hPerItem = batchMode ? H / N : H, hTotal = batchMode ? H : H * N;
+
+    var html = '<div class="res-head"><div class="rn">' + esc(c.name) + '</div><div class="rm">' + esc(p.name) + ' · ' +
+      dotHTML(b, 'sm') + ' ' + esc(batchLabel(b)) + ' (' + fmtInt(perKg(b)) + ' đ/kg)' + (c.date ? ' · ' + fmtDateTime(c.date) : '') + '</div></div>';
+
+    html += '<div class="cards">' +
+      cardHTML('a', 'Không Cost', 'Nhựa + điện', t.totalA, it.totalA, N) +
+      cardHTML('b', 'Có Cost', 'Đủ 6 khoản chi phí', t.totalB, it.totalB, N) + '</div>';
+
+    html += '<div class="diffbar"><span>Chênh lệch B − A:</span><b>' + plus(diff) + ' đ</b>' +
+      (N > 1 ? '<span class="muted">' + plus(diffItem) + ' đ/sp</span>' : '') +
+      (t.totalA > 0 ? '<span class="muted">B cao hơn A ' + fmtDec(diff / t.totalA * 100, 1) + '%</span>' : '') + '</div>';
+
+    html += '<div class="view-row"><h3>Chi tiết từng khoản</h3>';
+    if (N > 1) {
+      html += '<div class="seg small" role="radiogroup" aria-label="Xem chi tiết theo">' +
+        '<label><input type="radio" name="view-' + scope + '" value="total" data-action="set-view" data-scope="' + scope + '"' + (itemView ? '' : ' checked') + '><span>Tổng ' + N + ' sp</span></label>' +
+        '<label><input type="radio" name="view-' + scope + '" value="item" data-action="set-view" data-scope="' + scope + '"' + (itemView ? ' checked' : '') + '><span>1 sản phẩm</span></label></div>';
+    }
+    html += '</div>';
+
+    html += '<table class="bd"><thead><tr><th>Khoản (đồng)</th><th class="ca">A · Không Cost</th><th class="cb">B · Có Cost</th></tr></thead><tbody>';
+    Calc.KEYS.forEach(function (k) {
+      var inA = Calc.KEYS_A.indexOf(k) >= 0;
+      html += '<tr><td>' + LINE_LABELS[k] + '<small>' + esc(fx[k]) + '</small></td>' +
+        (inA ? '<td>' + fmtInt(v[k]) + '</td>' : '<td class="na">—</td>') + '<td>' + fmtInt(v[k]) + '</td></tr>';
+    });
+    html += '</tbody><tfoot><tr><th>' + (itemView ? 'Tổng / 1 sp' : 'Tổng · ' + N + ' sp') + '</th><th class="ca">' + vnd(v.totalA) +
+      '</th><th class="cb">' + vnd(v.totalB) + '</th></tr></tfoot></table>';
+
+    html += '<div class="facts">' +
+      '<span>Giá nhựa của lô</span><b>' + fmtDec(ppg, 2) + ' đ/g · ' + fmtInt(perKg(b)) + ' đ/kg</b>' +
+      '<span>Nhựa tiêu hao (gồm hao hụt)</span><b>' + fmtDec(gPerItem, 2) + ' g/sp' + (N > 1 ? ' · tổng ' + fmtDec(gTotal, 1) + ' g' : '') + '</b>' +
+      '<span>Thời gian máy chạy</span><b>' + fmtDuration(hPerItem) + '/sp' + (N > 1 ? ' · tổng ' + fmtDuration(hTotal) : '') + '</b>' +
+      '<span>Cách nhập</span><b>' + (batchMode ? 'Cả mẻ ' + N + ' sản phẩm' : '1 sản phẩm × ' + N) + '</b></div>';
+
+    html += '<p class="footnote">Mỗi khoản được làm tròn đến đồng, tổng bằng cộng các khoản. ' +
+      (batchMode ? 'Giá 1 sản phẩm = từng khoản của cả mẻ ÷ ' + N + '.' : 'Tổng = giá 1 sản phẩm × số lượng.') + '</p>';
+    return html;
+  }
+  function cardHTML(k, title, sub, total, per, N) {
+    return '<div class="pc pc-' + k + '"><div class="pc-tag"><span class="pc-badge">' + k.toUpperCase() + '</span>' + title + '</div>' +
+      '<div class="pc-sub">' + sub + '</div>' +
+      '<div class="pc-big">' + vnd(total) + '</div>' +
+      '<div class="pc-lbl">Tổng giá thành · ' + N + ' sp</div>' +
+      '<div class="pc-unit">Giá thành 1 sản phẩm<b>' + vnd(per) + '</b></div></div>';
+  }
+
+  function setView(v, scope) {
+    if (scope === 'm') {
+      S.modalView = v;
+      var q = findById(S.quotes, S.openQuoteId);
+      if (q && $('#qd-result')) $('#qd-result').innerHTML = resultHTML(quoteCtx(q), v, 'm');
+    } else {
+      S.view = v;
+      renderCalcResult();
+    }
+  }
+
+  function saveQuote(mode) {
+    if (!S.last || S.stale) { toast('Bấm TÍNH GIÁ THÀNH trước khi lưu', 'err'); return; }
+    var form = $('#calc-form');
+    var name = $('#f-name').value.trim();
+    if (!name) {
+      showErrors(form, { name: 'Nhập tên sản phẩm để lưu báo giá' });
+      toast('Nhập tên sản phẩm để lưu', 'err');
+      return;
+    }
+    var L = S.last, now = new Date().toISOString();
+    var updating = mode === 'update' && S.edit && !S.edit.asNew;
+    var q = {
+      id: updating ? S.edit.quote.id : uid(),
+      createdAt: updating ? S.edit.quote.createdAt : now,
+      updatedAt: now,
+      name: name,
+      inputs: {
+        hours: L.job.hours, h: L.job.h, m: L.job.m, grams: L.job.grams, qty: L.job.qty,
+        mode: L.job.mode, wastePct: L.job.wastePct
+      },
+      printer: L.printer,
+      batch: L.batch,
+      result: {
+        item: L.res.item, total: L.res.total, pricePerGram: L.res.pricePerGram,
+        gramsUsedTotal: L.res.gramsUsedTotal, hoursTotal: L.res.hoursTotal
+      },
+      appVersion: APP_VERSION
+    };
+    DB.put('quotes', q).then(function () {
+      upsert(S.quotes, q);
+      renderHistory();
+      renderBatches();
+      if (S.edit) {
+        var snap = S.edit.quote;
+        S.edit = null;
+        $('#edit-banner').hidden = true;
+        renderSelects({ printer: snap.printer.id, batch: snap.batch.id, noStale: true });
+      }
+      S.saved = true;
+      $('#save-actions').innerHTML = saveButtonsHTML();
+      toast(updating ? 'Đã cập nhật báo giá' : 'Đã lưu báo giá', 'ok');
+      askPersist();
+    }).catch(saveError);
+  }
+
+  function startEdit(q, asNew) {
+    if (!q) return;
+    closeModal();
+    S.edit = { quote: q, asNew: !!asNew };
+    var inp = q.inputs;
+    var h = inp.h, m = inp.m;
+    if (!isNum(h) || !isNum(m)) { h = Math.floor(inp.hours); m = Math.round((inp.hours - h) * 60 * 100) / 100; }
+    $('#f-name').value = q.name;
+    setDec($('#f-hours'), h, 4);
+    setDec($('#f-mins'), m, 2);
+    setDec($('#f-grams'), inp.grams, 3);
+    setDec($('#f-waste'), inp.wastePct || 0, 2);
+    setInt($('#f-qty'), inp.qty);
+    setMode(inp.mode);
+    renderSelects({ printer: '__snap__', batch: '__snap__', noStale: true });
+    var bn = $('#edit-banner');
+    bn.hidden = false;
+    bn.innerHTML = (asNew
+      ? '<b>Dùng lại báo giá</b> «' + esc(q.name) + '». Lưu sẽ tạo báo giá mới. '
+      : '<b>Đang sửa báo giá</b> «' + esc(q.name) + '» (' + fmtDateTime(q.createdAt) + '). ') +
+      'Mục 📌 là thông số máy và giá nhựa đã lưu lúc báo giá; chọn máy/lô khác nếu muốn tính theo giá hiện tại.';
+    go('calc');
+    doCalc();
+    window.scrollTo(0, 0);
+  }
+
+  function resetForm() {
+    S.edit = null;
+    $('#edit-banner').hidden = true;
+    ['#f-name', '#f-hours', '#f-mins', '#f-grams'].forEach(function (s) { $(s).value = ''; });
+    setDec($('#f-waste'), S.settings.wastePct, 2);
+    $('#f-qty').value = '1';
+    clearErrors($('#calc-form'));
+    S.last = null; S.saved = false; S.stale = false;
+    $('#result').hidden = true;
+    $('#result').innerHTML = '';
+    $('#result-empty').hidden = false;
+    renderSelects({ noStale: true });
+  }
+  function cancelEdit() {
+    resetForm();
+    toast('Đã hủy sửa báo giá');
+  }
+  function stepQty(d) {
+    var inp = $('#f-qty');
+    var v = parseIntDigits(inp.value);
+    if (!isNum(v)) v = 1;
+    setInt(inp, Math.max(1, v + d));
+    clearFieldErr(inp);
+    markStale();
+  }
+
+  /* =========================================================
+   * MÁY IN
+   * ======================================================= */
+  function renderPrinters() {
+    var el = $('#printer-list');
+    var list = sortedPrinters();
+    if (!list.length) {
+      el.innerHTML = emptyHTML('Chưa có máy in nào.', '<button type="button" class="btn primary" data-action="add-printer">＋ Thêm máy in</button>');
+      return;
+    }
+    el.innerHTML = list.map(function (p) {
+      var hc = Calc.machineHourCost(p);
+      return '<div class="card">' +
+        '<div class="card-head"><div class="title">' + esc(p.name) + '</div><span class="chip hot">' +
+        (hc ? '≈ ' + fmtInt(hc.total) + ' đ/giờ máy' : 'Thiếu thông số') + '</span></div>' +
+        '<div class="kv">' +
+        kv('Điện', fmtDec(p.powerW, 1) + ' W · ' + fmtInt(p.elecPrice) + ' đ/kWh') +
+        kv('Khấu hao', vnd(p.machinePrice) + ' / ' + fmtInt(p.lifetimeHours) + ' giờ') +
+        kv('Hao mòn / bảo trì', fmtInt(p.wearPerHour) + ' đ/giờ') +
+        kv('Nhân công', fmtInt(p.laborPerHour) + ' đ/giờ') +
+        kv('Phụ phí', fmtInt(p.extraPerItem) + ' đ/sản phẩm') +
+        '</div>' +
+        (hc ? '<div class="hint">1 giờ máy = điện ' + fmtInt(hc.electricity) + ' + khấu hao ' + fmtInt(hc.depreciation) +
+          ' + hao mòn ' + fmtInt(hc.wear) + ' + công ' + fmtInt(hc.labor) + ' đ</div>' : '') +
+        (p.note ? '<div class="note">' + esc(p.note) + '</div>' : '') +
+        '<div class="card-actions">' +
+        '<button type="button" class="btn sm" data-action="edit-printer" data-id="' + esc(p.id) + '">Sửa</button>' +
+        '<button type="button" class="btn sm" data-action="use-printer" data-id="' + esc(p.id) + '">Tính giá với máy này</button>' +
+        '<button type="button" class="btn sm" data-action="dup-printer" data-id="' + esc(p.id) + '">Nhân bản</button>' +
+        '<button type="button" class="btn sm danger" data-action="del-printer" data-id="' + esc(p.id) + '">Xóa</button>' +
+        '</div></div>';
+    }).join('');
+  }
+
+  function fieldText(key, label, val, placeholder) {
+    return '<div class="field"><label for="m-' + key + '">' + label + '</label>' +
+      '<input id="m-' + key + '" name="' + key + '" type="text" maxlength="120" value="' + esc(val || '') + '" placeholder="' + esc(placeholder || '') + '">' +
+      '<div class="err" data-err="' + key + '"></div></div>';
+  }
+  function fieldNum(key, label, val, unit, hint) {
+    return '<div class="field"><label for="m-' + key + '">' + label + '</label>' +
+      '<div class="ig"><input id="m-' + key + '" name="' + key + '" type="text" inputmode="numeric" data-int value="' +
+      (isNum(val) ? group(String(Math.round(val))) : '') + '"><span class="u">' + unit + '</span></div>' +
+      (hint ? '<div class="hint">' + hint + '</div>' : '') +
+      '<div class="err" data-err="' + key + '"></div></div>';
+  }
+  function modalActions(okText) {
+    return '<div class="actions end"><button type="button" class="btn ghost" data-action="close-modal">Hủy</button>' +
+      '<button type="submit" class="btn primary">' + okText + '</button></div>';
+  }
+
+  function openPrinterForm(p, opts) {
+    opts = opts || {};
+    var editing = !!p && !opts.dup;
+    var v = p ? Object.assign({}, p) : {
+      name: '', note: '', powerW: NaN, elecPrice: S.settings.elecPrice, machinePrice: NaN, lifetimeHours: NaN,
+      wearPerHour: 0, laborPerHour: 0, extraPerItem: 0
+    };
+    if (opts.dup) v.name = p.name + ' (bản sao)';
+    var html = '<form id="pf" novalidate autocomplete="off"><h2>' + (editing ? 'Sửa máy in' : opts.dup ? 'Nhân bản máy in' : 'Thêm máy in') + '</h2>' +
+      '<p class="sub">Mọi thông số đều tự nhập. Khoản nào không muốn tính thì để 0.' +
+      (editing ? ' Báo giá đã lưu không bị ảnh hưởng.' : '') + '</p>' +
+      fieldText('name', 'Tên máy in', v.name, 'VD: Bambu Lab A1 mini') +
+      '<div class="sec">Chi phí điện</div><div class="row-2">' +
+      fieldNum('powerW', 'Công suất trung bình', v.powerW, 'W') +
+      fieldNum('elecPrice', 'Giá điện', v.elecPrice, 'đ/kWh') + '</div>' +
+      '<p class="hint">Công suất trung bình khi in, không phải công suất tối đa. Đo bằng ổ cắm đo điện là chính xác nhất.</p>' +
+      '<div class="sec">Khấu hao máy</div><div class="row-2">' +
+      fieldNum('machinePrice', 'Giá mua máy', v.machinePrice, 'đ') +
+      fieldNum('lifetimeHours', 'Tuổi thọ dự kiến', v.lifetimeHours, 'giờ') + '</div>' +
+      '<div class="sec">Hao mòn · nhân công · phụ phí</div>' +
+      fieldNum('wearPerHour', 'Hao mòn & bảo trì', v.wearPerHour, 'đ/giờ', 'Đầu phun, ống PTFE, bàn in, dây đai… chia theo giờ in.') +
+      fieldNum('laborPerHour', 'Nhân công', v.laborPerHour, 'đ/giờ', 'Đặt 0 nếu không tính công.') +
+      fieldNum('extraPerItem', 'Phụ phí cố định', v.extraPerItem, 'đ/sản phẩm', 'VD: túi, hộp, tem nhãn, phụ kiện kèm. Nhập 0 nếu không có.') +
+      fieldText('note', 'Ghi chú', v.note, 'Tùy chọn') +
+      '<div class="preview" id="pf-preview"></div>' +
+      modalActions(editing ? 'Lưu thay đổi' : 'Thêm máy in') + '</form>';
+    openModal(html, function (card) {
+      var form = $('#pf', card);
+      updatePrinterPreview();
+      form.addEventListener('submit', function (e) { e.preventDefault(); submitPrinter(form, p, opts); });
+    });
+  }
+  function readPrinterForm(form) {
+    function el(k) { return form.elements.namedItem(k); }
+    function iv(k, def) { var raw = el(k).value.trim(); return raw ? parseIntDigits(raw) : def; }
+    return {
+      name: el('name').value.trim(),
+      note: el('note').value.trim(),
+      powerW: iv('powerW', NaN),
+      elecPrice: iv('elecPrice', NaN),
+      machinePrice: iv('machinePrice', NaN),
+      lifetimeHours: iv('lifetimeHours', NaN),
+      wearPerHour: iv('wearPerHour', 0),
+      laborPerHour: iv('laborPerHour', 0),
+      extraPerItem: iv('extraPerItem', 0)
+    };
+  }
+  function updatePrinterPreview() {
+    var form = $('#pf');
+    if (!form) return;
+    var d = readPrinterForm(form);
+    var hc = Calc.machineHourCost(Object.assign({}, d, { name: d.name || 'x' }));
+    $('#pf-preview').innerHTML = hc
+      ? 'Chi phí 1 giờ máy chạy ≈ <b>' + vnd(hc.total) + '</b><div class="hint">Điện ' + fmtInt(hc.electricity) + ' + khấu hao ' +
+        fmtInt(hc.depreciation) + ' + hao mòn ' + fmtInt(hc.wear) + ' + công ' + fmtInt(hc.labor) + ' đ (chưa gồm nhựa và phụ phí/sp)</div>'
+      : 'Nhập đủ công suất, giá điện, giá máy và tuổi thọ (lớn hơn 0) để xem chi phí 1 giờ máy.';
+  }
+  function submitPrinter(form, p, opts) {
+    var d = readPrinterForm(form);
+    var errs = Calc.validatePrinter(d);
+    clearErrors(form);
+    if (!Calc.isEmpty(errs)) { showErrors(form, errs); return; }
+    var editing = !!p && !opts.dup, now = new Date().toISOString();
+    var rec = Object.assign({}, editing ? p : {}, d, {
+      id: editing ? p.id : uid(),
+      createdAt: editing ? p.createdAt : now,
+      updatedAt: now
+    });
+    DB.put('printers', rec).then(function () {
+      upsert(S.printers, rec);
+      closeModal();
+      renderPrinters();
+      var wasSelected = $('#f-printer').value === rec.id;
+      if (!editing && opts.from === 'calc') {
+        S.settings.lastPrinterId = rec.id;
+        saveSettings();
+        renderSelects({ printer: rec.id });
+      } else {
+        renderSelects();
+        if (editing && wasSelected) markStale();
+      }
+      toast(editing ? 'Đã lưu máy in' : 'Đã thêm máy in', 'ok');
+      askPersist();
+    }).catch(saveError);
+  }
+  function deletePrinter(id) {
+    var p = findById(S.printers, id);
+    if (!p) return;
+    confirmBox('Xóa máy in?', 'Xóa «' + esc(p.name) + '»? Các báo giá đã lưu vẫn giữ nguyên thông số cũ.', 'Xóa', true).then(function (ok) {
+      if (!ok) return;
+      DB.del('printers', id).then(function () {
+        S.printers = S.printers.filter(function (x) { return x.id !== id; });
+        renderPrinters();
+        renderSelects();
+        toast('Đã xóa máy in');
+      }).catch(saveError);
+    });
+  }
+  function usePrinter(id) {
+    S.settings.lastPrinterId = id;
+    saveSettings();
+    renderSelects({ printer: id });
+    go('calc');
+  }
+
+  /* =========================================================
+   * LÔ NHỰA
+   * ======================================================= */
+  function renderBatches() {
+    var el = $('#batch-list');
+    if (!S.batches.length) {
+      el.innerHTML = emptyHTML('Chưa có lô nhựa nào. Mỗi lần mua cuộn nhựa, hãy thêm một lô với giá mua thực tế.',
+        '<button type="button" class="btn primary" data-action="add-batch">＋ Thêm lô nhựa đầu tiên</button>');
+      return;
+    }
+    var q = norm($('#batch-search').value.trim());
+    var showHidden = $('#show-hidden').checked;
+    var hiddenCount = S.batches.filter(function (b) { return b.hidden; }).length;
+    var list = sortedBatches().filter(function (b) {
+      if (b.hidden && !showHidden) return false;
+      return !q || norm([b.name, b.type, b.color, b.note].join(' ')).indexOf(q) >= 0;
+    });
+    if (!list.length) {
+      el.innerHTML = '<p class="lead">Không có lô nào phù hợp' + (hiddenCount && !showHidden ? ' (đang ẩn ' + hiddenCount + ' lô)' : '') + '.</p>';
+      return;
+    }
+    el.innerHTML = list.map(function (b) {
+      var used = S.quotes.filter(function (x) { return x.batch && x.batch.id === b.id; }).length;
+      return '<div class="card' + (b.hidden ? ' is-hidden' : '') + '">' +
+        '<div class="card-head">' + dotHTML(b) + '<div class="title">' + esc(batchLabel(b)) + '</div><span class="chip">' + esc(b.type) + '</span>' +
+        (b.hidden ? '<span class="chip">Đã ẩn</span>' : '') + '</div>' +
+        '<div class="price-big">' + fmtInt(perKg(b)) + ' đ/kg <small>· ' + fmtDec(b.price / b.weight, 2) + ' đ/g</small></div>' +
+        '<div class="kv">' +
+        kv('Màu', b.color || '—') +
+        kv('Giá mua', vnd(b.price)) +
+        kv('Khối lượng cuộn', fmtDec(b.weight, 1) + ' g') +
+        kv('Ngày mua', fmtDate(b.date) || '—') +
+        kv('Đã dùng trong', used + ' báo giá') +
+        '</div>' +
+        (b.note ? '<div class="note">' + esc(b.note) + '</div>' : '') +
+        '<div class="card-actions">' +
+        '<button type="button" class="btn sm" data-action="edit-batch" data-id="' + esc(b.id) + '">Sửa</button>' +
+        '<button type="button" class="btn sm" data-action="dup-batch" data-id="' + esc(b.id) + '">Mua đợt mới</button>' +
+        '<button type="button" class="btn sm" data-action="toggle-batch" data-id="' + esc(b.id) + '">' + (b.hidden ? 'Hiện lại' : 'Ẩn') + '</button>' +
+        '<button type="button" class="btn sm danger" data-action="del-batch" data-id="' + esc(b.id) + '">Xóa</button>' +
+        '</div></div>';
+    }).join('') + (hiddenCount && !showHidden ? '<p class="lead">Đang ẩn ' + hiddenCount + ' lô (đã dùng hết).</p>' : '');
+  }
+
+  function openBatchForm(b, opts) {
+    opts = opts || {};
+    var editing = !!b && !opts.dup;
+    var v = b ? Object.assign({}, b) : {
+      name: '', type: 'PLA', color: '', colorHex: '', price: NaN, weight: 1000, date: todayISO(), note: '', hidden: false
+    };
+    if (opts.dup) { v.date = todayISO(); v.note = ''; v.hidden = false; }
+    var hex = validHex(v.colorHex);
+    var sub = editing
+      ? 'Báo giá cũ giữ nguyên giá đã lưu. Nếu đây là lần mua mới với giá khác, hãy dùng «Mua đợt mới» thay vì sửa giá lô cũ.'
+      : opts.dup ? 'Tạo lô mới từ «' + esc(batchLabel(b)) + '» với giá của lần mua này. Lô cũ không bị thay đổi.'
+        : 'Mỗi lần mua là một lô riêng – giá lô cũ không bị ghi đè.';
+    var html = '<form id="bf" novalidate autocomplete="off"><h2>' + (editing ? 'Sửa lô nhựa' : opts.dup ? 'Mua đợt mới' : 'Thêm lô nhựa') + '</h2>' +
+      '<p class="sub">' + sub + '</p>' +
+      '<div class="row-2">' +
+      '<div class="field"><label for="m-type">Loại nhựa</label><input id="m-type" name="type" type="text" list="type-list" maxlength="40" value="' + esc(v.type) + '" placeholder="PLA, PETG…">' +
+      '<datalist id="type-list">' + TYPES.map(function (t) { return '<option value="' + esc(t) + '">'; }).join('') + '</datalist>' +
+      '<div class="err" data-err="type"></div></div>' +
+      '<div class="field"><label for="m-color">Màu sắc</label><div class="color-row">' +
+      '<input id="m-color" name="color" type="text" maxlength="40" value="' + esc(v.color) + '" placeholder="VD: Trắng">' +
+      '<input type="color" id="m-hex" name="colorHex" value="' + (hex || '#9ca3af') + '"' + (hex ? ' data-touched="1"' : '') + ' aria-label="Màu hiển thị"></div></div>' +
+      '</div>' +
+      fieldText('name', 'Tên lô (tùy chọn)', v.name, 'Để trống: tự đặt theo loại + màu') +
+      '<div class="row-2">' + fieldNum('price', 'Giá mua', v.price, 'đ') + fieldNum('weight', 'Khối lượng cuộn', v.weight, 'g') + '</div>' +
+      '<p class="hint">Khối lượng nhựa thực trong cuộn, không tính lõi (cuộn 1 kg ghi 1000).</p>' +
+      '<div class="preview" id="bf-preview"></div>' +
+      '<div class="row-2"><div class="field"><label for="m-date">Ngày mua</label><input id="m-date" name="date" type="date" value="' + esc(v.date || '') + '">' +
+      '<div class="err" data-err="date"></div></div>' + fieldText('note', 'Ghi chú', v.note, 'Shop, hãng…') + '</div>' +
+      (editing ? '<label class="check"><input type="checkbox" name="hidden"' + (v.hidden ? ' checked' : '') + '> Ẩn khỏi danh sách chọn khi tính giá (đã dùng hết)</label>' : '') +
+      modalActions(editing ? 'Lưu thay đổi' : 'Thêm lô nhựa') + '</form>';
+    openModal(html, function (card) {
+      var form = $('#bf', card);
+      updateBatchPreview();
+      form.addEventListener('submit', function (e) { e.preventDefault(); submitBatch(form, b, opts); });
+    });
+  }
+  function readBatchForm(form) {
+    function el(k) { return form.elements.namedItem(k); }
+    var hexEl = el('colorHex');
+    var price = el('price').value.trim(), weight = el('weight').value.trim();
+    return {
+      name: el('name').value.trim(),
+      type: el('type').value.trim(),
+      color: el('color').value.trim(),
+      colorHex: hexEl && hexEl.getAttribute('data-touched') ? validHex(hexEl.value) : '',
+      price: price ? parseIntDigits(price) : NaN,
+      weight: weight ? parseIntDigits(weight) : NaN,
+      date: el('date').value || '',
+      note: el('note').value.trim(),
+      hidden: el('hidden') ? el('hidden').checked : false
+    };
+  }
+  function updateBatchPreview(target) {
+    var form = $('#bf');
+    if (!form) return;
+    if (target && target.id === 'm-hex') target.setAttribute('data-touched', '1');
+    if (target && target.id === 'm-color') {
+      var hexEl = $('#m-hex');
+      var g = guessHex(target.value);
+      if (g && hexEl.getAttribute('data-touched') !== '1') { hexEl.value = g; hexEl.setAttribute('data-touched', 'auto'); }
+    }
+    var d = readBatchForm(form);
+    $('#bf-preview').innerHTML = isNum(d.price) && d.weight > 0
+      ? '= <b>' + fmtInt(d.price / d.weight * 1000) + ' đ/kg</b> · <b>' + fmtDec(d.price / d.weight, 2) + ' đ/g</b>'
+      : 'Nhập giá mua và khối lượng cuộn để xem giá/kg và giá/gram.';
+  }
+  function submitBatch(form, b, opts) {
+    var d = readBatchForm(form);
+    var errs = Calc.validateBatch(d);
+    if (d.date && !/^\d{4}-\d{2}-\d{2}$/.test(d.date)) errs.date = 'Ngày không hợp lệ';
+    clearErrors(form);
+    if (!Calc.isEmpty(errs)) { showErrors(form, errs); return; }
+    if (!d.name) d.name = [d.type, d.color].filter(Boolean).join(' ');
+    var editing = !!b && !opts.dup, now = new Date().toISOString();
+    var rec = Object.assign({}, editing ? b : {}, d, {
+      id: editing ? b.id : uid(),
+      createdAt: editing ? b.createdAt : now,
+      updatedAt: now
+    });
+    DB.put('batches', rec).then(function () {
+      upsert(S.batches, rec);
+      closeModal();
+      renderBatches();
+      if (!editing) {
+        S.settings.lastBatchId = rec.id;
+        saveSettings();
+        renderSelects({ batch: rec.id });
+      } else {
+        var wasSelected = $('#f-batch').value === rec.id;
+        renderSelects();
+        if (wasSelected) markStale();
+      }
+      toast(editing ? 'Đã lưu lô nhựa' : 'Đã thêm lô nhựa', 'ok');
+      askPersist();
+    }).catch(saveError);
+  }
+  function toggleBatch(id) {
+    var b = findById(S.batches, id);
+    if (!b) return;
+    var rec = Object.assign({}, b, { hidden: !b.hidden, updatedAt: new Date().toISOString() });
+    DB.put('batches', rec).then(function () {
+      upsert(S.batches, rec);
+      renderBatches();
+      renderSelects();
+      toast(rec.hidden ? 'Đã ẩn lô khỏi danh sách chọn' : 'Đã hiện lại lô');
+    }).catch(saveError);
+  }
+  function deleteBatch(id) {
+    var b = findById(S.batches, id);
+    if (!b) return;
+    confirmBox('Xóa lô nhựa?', 'Xóa «' + esc(batchLabel(b)) + '»? Báo giá đã lưu vẫn giữ nguyên giá cũ. Nếu chỉ là đã dùng hết, nên bấm «Ẩn» thay vì xóa.', 'Xóa', true).then(function (ok) {
+      if (!ok) return;
+      DB.del('batches', id).then(function () {
+        S.batches = S.batches.filter(function (x) { return x.id !== id; });
+        renderBatches();
+        renderSelects();
+        toast('Đã xóa lô nhựa');
+      }).catch(saveError);
+    });
+  }
+
+  /* =========================================================
+   * LỊCH SỬ BÁO GIÁ
+   * ======================================================= */
+  function quoteCtx(q) {
+    return { name: q.name, job: q.inputs, printer: q.printer, batch: q.batch, item: q.result.item, total: q.result.total };
+  }
+  function renderHistory() {
+    var el = $('#quote-list');
+    if (!S.quotes.length) {
+      el.innerHTML = emptyHTML('Chưa có báo giá nào. Tính giá rồi bấm «Lưu báo giá» để lưu vào đây.',
+        '<a class="btn primary" href="#/tinh-gia">Đi tới Tính giá</a>');
+      return;
+    }
+    var q = norm($('#quote-search').value.trim());
+    var list = sortedQuotes().filter(function (x) {
+      return !q || norm([x.name, x.printer.name, batchLabel(x.batch), x.batch.type, x.batch.color].join(' ')).indexOf(q) >= 0;
+    });
+    if (!list.length) { el.innerHTML = '<p class="lead">Không tìm thấy báo giá phù hợp.</p>'; return; }
+    el.innerHTML = '<p class="lead">' + S.quotes.length + ' báo giá · chạm để xem chi tiết, sửa hoặc xóa.</p>' + list.map(function (x) {
+      var t = x.result.total, it = x.result.item, N = x.inputs.qty;
+      return '<button type="button" class="qi" data-action="open-quote" data-id="' + esc(x.id) + '">' +
+        '<span class="qi-top"><span class="qi-name">' + esc(x.name) + '</span><span class="qi-date">' + fmtDateTime(x.createdAt) + '</span></span>' +
+        '<span class="qi-meta">' + esc(x.printer.name) + ' · ' + dotHTML(x.batch, 'sm') + ' ' + esc(batchLabel(x.batch)) + ' · ' + N + ' sp</span>' +
+        '<span class="qi-prices"><span class="tag-a">A ' + vnd(t.totalA) + '</span><span class="tag-b">B ' + vnd(t.totalB) + '</span>' +
+        (N > 1 ? '<span class="per">B: ' + vnd(it.totalB) + '/sp</span>' : '') + '</span></button>';
+    }).join('');
+  }
+  function openQuote(id) {
+    var q = findById(S.quotes, id);
+    if (!q) return;
+    S.openQuoteId = id;
+    S.modalView = 'total';
+    var p = q.printer, b = q.batch, inp = q.inputs;
+    var html = '<h2>Chi tiết báo giá</h2><p class="sub">Tạo ' + fmtDateTime(q.createdAt) +
+      (q.updatedAt && q.updatedAt !== q.createdAt ? ' · sửa ' + fmtDateTime(q.updatedAt) : '') + '</p>' +
+      '<div id="qd-result">' + resultHTML(quoteCtx(q), 'total', 'm') + '</div>' +
+      '<h3>Thông số lưu lúc báo giá</h3><div class="kv">' +
+      kv('Thời gian in đã nhập', fmtDuration(inp.hours) + (inp.mode === 'batch' ? ' (cả mẻ)' : ' (1 sp)')) +
+      kv('Nhựa đã nhập', fmtDec(inp.grams, 2) + ' g' + (inp.mode === 'batch' ? ' (cả mẻ)' : ' (1 sp)')) +
+      kv('Hao hụt', fmtDec(inp.wastePct || 0, 2) + '%') +
+      kv('Máy in', p.name) +
+      kv('Điện', fmtDec(p.powerW, 1) + ' W · ' + fmtInt(p.elecPrice) + ' đ/kWh') +
+      kv('Khấu hao', vnd(p.machinePrice) + ' / ' + fmtInt(p.lifetimeHours) + ' giờ') +
+      kv('Hao mòn · nhân công', fmtInt(p.wearPerHour) + ' · ' + fmtInt(p.laborPerHour) + ' đ/giờ') +
+      kv('Phụ phí', fmtInt(p.extraPerItem) + ' đ/sản phẩm') +
+      kv('Lô nhựa', batchLabel(b) + ' (' + b.type + (b.color ? ', ' + b.color : '') + ')') +
+      kv('Giá lô', vnd(b.price) + ' / ' + fmtDec(b.weight, 1) + ' g') +
+      kv('Ngày mua lô', fmtDate(b.date) || '—') +
+      '</div>' +
+      '<div class="actions">' +
+      '<button type="button" class="btn primary" data-action="edit-quote" data-id="' + esc(q.id) + '">Sửa</button>' +
+      '<button type="button" class="btn" data-action="reuse-quote" data-id="' + esc(q.id) + '">Dùng lại</button>' +
+      '<button type="button" class="btn danger" data-action="del-quote" data-id="' + esc(q.id) + '">Xóa</button>' +
+      '<button type="button" class="btn ghost" data-action="close-modal">Đóng</button></div>';
+    openModal(html);
+  }
+  function deleteQuote(id) {
+    var q = findById(S.quotes, id);
+    if (!q) return;
+    confirmBox('Xóa báo giá?', 'Xóa báo giá «' + esc(q.name) + '» (' + fmtDateTime(q.createdAt) + ')? Không thể hoàn tác.', 'Xóa', true).then(function (ok) {
+      if (!ok) return;
+      DB.del('quotes', id).then(function () {
+        S.quotes = S.quotes.filter(function (x) { return x.id !== id; });
+        if (S.edit && S.edit.quote.id === id) S.edit.asNew = true;
+        closeModal();
+        renderHistory();
+        renderBatches();
+        toast('Đã xóa báo giá');
+      }).catch(saveError);
+    });
+  }
+
+  /* =========================================================
+   * CÀI ĐẶT, SAO LƯU
+   * ======================================================= */
+  function renderSettings() {
+    setInt($('#s-elec'), S.settings.elecPrice);
+    setDec($('#s-waste'), S.settings.wastePct, 2);
+    clearErrors($('#page-settings'));
+    $('#app-version').textContent = APP_VERSION;
+    $('#backup-info').innerHTML = S.settings.lastBackupAt
+      ? 'Lần xuất sao lưu gần nhất: <b>' + fmtDateTime(S.settings.lastBackupAt) + '</b>'
+      : 'Chưa xuất file sao lưu lần nào.';
+    renderStorageInfo();
+    renderInstallStatus();
+  }
+  function renderStorageInfo() {
+    var el = $('#storage-info');
+    var modeTxt = {
+      idb: '<span class="status-ok">IndexedDB – lưu lâu dài ✓</span>',
+      local: '<span class="status-warn">localStorage (dự phòng)</span>',
+      memory: '<span class="status-warn">Bộ nhớ tạm – sẽ mất khi đóng</span>'
+    }[DB.mode] || esc(DB.mode);
+    el.innerHTML = '<span>Kiểu lưu</span><b>' + modeTxt + '</b>' +
+      '<span>Dữ liệu</span><b>' + S.printers.length + ' máy in · ' + S.batches.length + ' lô nhựa · ' + S.quotes.length + ' báo giá</b>' +
+      '<span>Bền vững</span><b id="persist-state">—</b><span>Dung lượng</span><b id="usage-state">—</b>';
+    if (navigator.storage && navigator.storage.persisted) {
+      navigator.storage.persisted().then(function (p) {
+        var e = $('#persist-state');
+        if (e) e.innerHTML = p ? '<span class="status-ok">Đã bật ✓</span>' : 'Chưa bật (cài app lên màn hình chính để được ưu tiên giữ dữ liệu)';
+      }).catch(function () { /* bỏ qua */ });
+    } else $('#persist-state').textContent = 'Trình duyệt không hỗ trợ';
+    if (navigator.storage && navigator.storage.estimate) {
+      navigator.storage.estimate().then(function (e) {
+        var u = $('#usage-state');
+        if (u) u.textContent = fmtDec((e.usage || 0) / 1048576, 2) + ' MB';
+      }).catch(function () { /* bỏ qua */ });
+    }
+  }
+  function isStandalone() {
+    return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  }
+  function renderInstallStatus() {
+    var el = $('#install-status');
+    if (!el) return;
+    var offline, sw = swContainer();
+    if (location.protocol === 'file:') offline = '<span class="status-ok">Chạy trực tiếp từ file – không cần mạng ✓</span>';
+    else if (!sw) offline = '<span class="status-warn">Môi trường này không hỗ trợ chạy offline</span>';
+    else if (sw.controller) offline = '<span class="status-ok">Đã tải về máy – dùng được khi mất mạng ✓</span>';
+    else offline = '<span class="status-warn">Đang tải về máy… mở lại app 1 lần khi có mạng</span>';
+    el.innerHTML = '<span>Chế độ</span><b>' + (isStandalone() ? '<span class="status-ok">Đang chạy như ứng dụng đã cài ✓</span>' : 'Đang chạy trong trình duyệt') + '</b>' +
+      '<span>Offline</span><b>' + offline + '</b>';
+    $('#install-btn').hidden = !S.installEvt;
+  }
+  function saveSettingsForm() {
+    var scope = $('#page-settings');
+    clearErrors(scope);
+    var e = parseIntDigits($('#s-elec').value);
+    var wRaw = $('#s-waste').value.trim();
+    var w = wRaw ? parseNum(wRaw) : 0;
+    var errs = {};
+    if (!isNum(e)) errs['s-elec'] = 'Nhập giá điện';
+    if (!isNum(w) || w < 0 || w > 500) errs['s-waste'] = 'Hao hụt từ 0 đến 500%';
+    if (Object.keys(errs).length) { showErrors(scope, errs); return; }
+    S.settings.elecPrice = e;
+    S.settings.wastePct = w;
+    saveSettings().then(function () {
+      if (!S.edit && !S.last) setDec($('#f-waste'), w, 2);
+      toast('Đã lưu cài đặt', 'ok');
+    });
+  }
+  function applyElecAll() {
+    var e = parseIntDigits($('#s-elec').value);
+    if (!isNum(e)) { showErrors($('#page-settings'), { 's-elec': 'Nhập giá điện' }); return; }
+    if (!S.printers.length) { toast('Chưa có máy in nào'); return; }
+    confirmBox('Áp giá điện cho tất cả máy?', 'Đặt giá điện <b>' + fmtInt(e) + ' đ/kWh</b> cho ' + S.printers.length + ' máy in. Báo giá đã lưu không bị ảnh hưởng.', 'Áp dụng').then(function (ok) {
+      if (!ok) return;
+      var now = new Date().toISOString();
+      var list = S.printers.map(function (p) { return Object.assign({}, p, { elecPrice: e, updatedAt: now }); });
+      DB.writeAll({ printers: list }, false).then(function () {
+        S.printers = list;
+        S.settings.elecPrice = e;
+        saveSettings();
+        renderPrinters();
+        renderSelects();
+        toast('Đã cập nhật giá điện cho ' + list.length + ' máy', 'ok');
+      }).catch(saveError);
+    });
+  }
+
+  function exportBackup() {
+    var data = {
+      app: 'PRINT COST 3D', format: 1, appVersion: APP_VERSION, exportedAt: new Date().toISOString(),
+      printers: S.printers, batches: S.batches, quotes: S.quotes, settings: S.settings
+    };
+    var json = JSON.stringify(data, null, 2);
+    var d = new Date();
+    var fname = 'printcost3d-saoluu-' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + '-' + pad(d.getHours()) + pad(d.getMinutes()) + '.json';
+    var blob = new Blob([json], { type: 'application/json' });
+    function done() {
+      S.settings.lastBackupAt = new Date().toISOString();
+      saveSettings();
+      if (currentPage === 'settings') renderSettings();
+    }
+    var file = null;
+    try { file = new File([blob], fname, { type: 'application/json' }); } catch (e) { file = null; }
+    var touch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+    if (touch && file && navigator.canShare && navigator.share) {
+      var can = false;
+      try { can = navigator.canShare({ files: [file] }); } catch (e) { can = false; }
+      if (can) {
+        navigator.share({ files: [file], title: 'Sao lưu PRINT COST 3D' }).then(function () {
+          done();
+          toast('Đã xuất file sao lưu', 'ok');
+        }).catch(function (err) {
+          if (err && err.name === 'AbortError') return;
+          downloadBlob(blob, fname);
+          done();
+        });
+        return;
+      }
+    }
+    downloadBlob(blob, fname);
+    done();
+    toast('Đã tải file ' + fname, 'ok');
+  }
+  function downloadBlob(blob, fname) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = fname;
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 4000);
+  }
+
+  function numOr(v, def) {
+    var n = typeof v === 'number' ? v : (typeof v === 'string' && v.trim() !== '' ? Number(v) : NaN);
+    return isNum(n) ? n : def;
+  }
+  function str(v, max) { return v == null ? '' : String(v).slice(0, max || 200); }
+  function cleanPrinter(p) {
+    if (!p || typeof p !== 'object') return null;
+    var r = {
+      id: str(p.id, 80) || uid(), name: str(p.name, 120).trim(), note: str(p.note, 500),
+      powerW: numOr(p.powerW, NaN), elecPrice: numOr(p.elecPrice, NaN), machinePrice: numOr(p.machinePrice, NaN),
+      lifetimeHours: numOr(p.lifetimeHours, NaN), wearPerHour: numOr(p.wearPerHour, 0), laborPerHour: numOr(p.laborPerHour, 0),
+      extraPerItem: numOr(p.extraPerItem, 0), createdAt: str(p.createdAt, 40) || new Date().toISOString(), updatedAt: str(p.updatedAt, 40)
+    };
+    return Calc.isEmpty(Calc.validatePrinter(r)) ? r : null;
+  }
+  function cleanBatch(b) {
+    if (!b || typeof b !== 'object') return null;
+    var r = {
+      id: str(b.id, 80) || uid(), name: str(b.name, 120).trim(), type: str(b.type, 40).trim(), color: str(b.color, 40).trim(),
+      colorHex: validHex(b.colorHex), price: numOr(b.price, NaN), weight: numOr(b.weight, NaN),
+      date: /^\d{4}-\d{2}-\d{2}$/.test(b.date || '') ? b.date : '', note: str(b.note, 500), hidden: !!b.hidden,
+      createdAt: str(b.createdAt, 40) || new Date().toISOString(), updatedAt: str(b.updatedAt, 40)
+    };
+    if (!r.name) r.name = [r.type, r.color].filter(Boolean).join(' ');
+    return Calc.isEmpty(Calc.validateBatch(r)) ? r : null;
+  }
+  function cleanQuote(q) {
+    if (!q || typeof q !== 'object' || !q.inputs || typeof q.inputs !== 'object') return null;
+    var p = cleanPrinter(q.printer), b = cleanBatch(q.batch);
+    if (!p || !b) return null;
+    var i = q.inputs;
+    var inputs = {
+      hours: numOr(i.hours, NaN), grams: numOr(i.grams, NaN), qty: numOr(i.qty, NaN),
+      mode: i.mode === 'batch' ? 'batch' : 'item', wastePct: numOr(i.wastePct, 0)
+    };
+    if (!Calc.isEmpty(Calc.validateJob(inputs))) return null;
+    inputs.h = numOr(i.h, Math.floor(inputs.hours));
+    inputs.m = numOr(i.m, Math.round((inputs.hours - Math.floor(inputs.hours)) * 6000) / 100);
+    // Giữ nguyên con số đã lưu; chỉ tính lại nếu file thiếu kết quả.
+    var keys = Calc.KEYS.concat(['totalA', 'totalB', 'diff']);
+    var result = { item: {}, total: {} }, okResult = !!(q.result && q.result.item && q.result.total);
+    ['item', 'total'].forEach(function (k) {
+      keys.forEach(function (f) {
+        var n = okResult ? numOr(q.result[k][f], NaN) : NaN;
+        if (!isNum(n)) okResult = false;
+        result[k][f] = n;
+      });
+    });
+    if (!okResult) {
+      var r = Calc.compute(Object.assign({ printer: p, batch: b }, inputs));
+      if (!r.ok) return null;
+      result = { item: r.item, total: r.total, pricePerGram: r.pricePerGram, gramsUsedTotal: r.gramsUsedTotal, hoursTotal: r.hoursTotal };
+    }
+    return {
+      id: str(q.id, 80) || uid(), name: str(q.name, 120).trim() || 'Báo giá', createdAt: str(q.createdAt, 40) || new Date().toISOString(),
+      updatedAt: str(q.updatedAt, 40), inputs: inputs, printer: pick(p, P_FIELDS), batch: pick(b, B_FIELDS), result: result,
+      appVersion: str(q.appVersion, 20)
+    };
+  }
+  function sanitizeBackup(d) {
+    if (!d || typeof d !== 'object' || !Array.isArray(d.printers) || !Array.isArray(d.batches) || !Array.isArray(d.quotes)) {
+      throw new Error('File không đúng định dạng sao lưu PRINT COST 3D');
+    }
+    var out = { printers: [], batches: [], quotes: [], settings: null, skipped: 0, exportedAt: str(d.exportedAt, 40) };
+    d.printers.forEach(function (x) { var r = cleanPrinter(x); if (r) out.printers.push(r); else out.skipped++; });
+    d.batches.forEach(function (x) { var r = cleanBatch(x); if (r) out.batches.push(r); else out.skipped++; });
+    d.quotes.forEach(function (x) { var r = cleanQuote(x); if (r) out.quotes.push(r); else out.skipped++; });
+    if (d.settings && typeof d.settings === 'object') {
+      var s = d.settings;
+      out.settings = {
+        id: 'settings', elecPrice: numOr(s.elecPrice, DEFAULT_SETTINGS.elecPrice), wastePct: numOr(s.wastePct, DEFAULT_SETTINGS.wastePct),
+        lastPrinterId: str(s.lastPrinterId, 80), lastBatchId: str(s.lastBatchId, 80), lastMode: s.lastMode === 'batch' ? 'batch' : 'item',
+        seeded: true, lastBackupAt: str(s.lastBackupAt, 40)
+      };
+    }
+    return out;
+  }
+  function readFileText(f) {
+    if (typeof f.text === 'function') return f.text();
+    return new Promise(function (resolve, reject) {
+      var r = new FileReader();
+      r.onload = function () { resolve(r.result); };
+      r.onerror = function () { reject(r.error); };
+      r.readAsText(f);
+    });
+  }
+  function onImportFile(f, fname) {
+    return readFileText(f).then(function (text) {
+      var data;
+      try { data = JSON.parse(String(text).replace(/^﻿/, '')); } catch (e) { throw new Error('File không phải JSON hợp lệ'); }
+      var parsed = sanitizeBackup(data);
+      S.pendingImport = parsed;
+      openModal('<h2>Nhập file sao lưu</h2><p class="sub">' + esc(fname) + (parsed.exportedAt ? ' · xuất lúc ' + fmtDateTime(parsed.exportedAt) : '') + '</p>' +
+        '<div class="kv">' + kv('Máy in', parsed.printers.length) + kv('Lô nhựa', parsed.batches.length) + kv('Báo giá', parsed.quotes.length) +
+        (parsed.skipped ? kv('Bản ghi lỗi (bỏ qua)', parsed.skipped) : '') + '</div>' +
+        '<div class="preview" style="margin-top:14px"><b>Thay thế toàn bộ</b>: xóa dữ liệu đang có trên thiết bị này rồi nạp từ file.<br>' +
+        '<b>Gộp</b>: giữ dữ liệu đang có, thêm bản ghi từ file (trùng mã thì lấy theo file).</div>' +
+        '<div class="actions end"><button type="button" class="btn ghost" data-action="close-modal">Hủy</button>' +
+        '<button type="button" class="btn" data-action="do-import" data-mode="merge">Gộp</button>' +
+        '<button type="button" class="btn danger solid" data-action="do-import" data-mode="replace">Thay thế toàn bộ</button></div>');
+    }).catch(function (err) { toast((err && err.message) || 'Không đọc được file', 'err'); });
+  }
+  function doImport(mode) {
+    var d = S.pendingImport;
+    if (!d) return;
+    var replace = mode === 'replace';
+    var payload = { printers: d.printers, batches: d.batches, quotes: d.quotes };
+    if (replace) payload.meta = [Object.assign({}, DEFAULT_SETTINGS, d.settings || {}, { id: 'settings', seeded: true })];
+    DB.writeAll(payload, replace).then(reloadAll).then(function () {
+      S.pendingImport = null;
+      closeModal();
+      toast(replace ? 'Đã khôi phục dữ liệu từ file' : 'Đã gộp dữ liệu từ file', 'ok');
+    }).catch(saveError);
+  }
+  function loadAll() {
+    return Promise.all([DB.getAll('printers'), DB.getAll('batches'), DB.getAll('quotes'), DB.get('meta', 'settings')]).then(function (r) {
+      S.printers = r[0] || [];
+      S.batches = r[1] || [];
+      S.quotes = r[2] || [];
+      S.settings = Object.assign({}, DEFAULT_SETTINGS, r[3] || {});
+    });
+  }
+  function reloadAll() {
+    return loadAll().then(function () {
+      S.settings.seeded = true;
+      resetForm();
+      renderAll();
+      if (currentPage === 'settings') renderSettings();
+    });
+  }
+  function reseed() {
+    confirmBox('Thêm lại máy in mặc định?', 'Thêm ' + DEFAULT_PRINTERS.length + ' máy in mẫu vào danh sách (không xóa máy đang có).', 'Thêm').then(function (ok) {
+      if (!ok) return;
+      var defs = makeDefaultPrinters();
+      DB.writeAll({ printers: defs }, false).then(function () {
+        S.printers = S.printers.concat(defs);
+        renderPrinters();
+        renderSelects();
+        renderStorageInfo();
+        toast('Đã thêm máy in mặc định', 'ok');
+      }).catch(saveError);
+    });
+  }
+  function wipeAll() {
+    confirmBox('Xóa toàn bộ dữ liệu?', 'Tất cả máy in, lô nhựa và báo giá trên thiết bị này sẽ bị xóa. Nên <b>xuất file sao lưu</b> trước.', 'Tiếp tục', true).then(function (ok) {
+      if (!ok) return null;
+      return confirmBox('Chắc chắn xóa?', 'Thao tác này không thể hoàn tác.', 'Xóa vĩnh viễn', true);
+    }).then(function (ok) {
+      if (!ok) return;
+      DB.clearAll().then(function () {
+        S.printers = []; S.batches = []; S.quotes = [];
+        S.settings = Object.assign({}, DEFAULT_SETTINGS, { seeded: true });
+        return saveSettings();
+      }).then(function () {
+        resetForm();
+        renderAll();
+        renderSettings();
+        toast('Đã xóa toàn bộ dữ liệu');
+      }).catch(saveError);
+    });
+  }
+
+  /* =========================================================
+   * CÀI ĐẶT ỨNG DỤNG (PWA) & SERVICE WORKER
+   * ======================================================= */
+  /** Trong khung sandbox, chỉ đọc navigator.serviceWorker cũng ném lỗi → bọc lại. */
+  function swContainer() {
+    try { return 'serviceWorker' in navigator ? navigator.serviceWorker : null; } catch (e) { return null; }
+  }
+  function registerSW() {
+    if (!/^https?:$/.test(location.protocol)) return;
+    var sw = swContainer();
+    if (!sw) return;
+    var hadController = !!sw.controller;
+    sw.addEventListener('controllerchange', function () {
+      if (hadController) toast('Đã tải phiên bản mới – mở lại app để dùng bản mới', 'ok');
+      hadController = true;
+      if (currentPage === 'settings') renderInstallStatus();
+    });
+    function reg() {
+      sw.register('sw.js').catch(function (err) { console.warn('Không đăng ký được service worker:', err); });
+    }
+    if (document.readyState === 'complete') reg();
+    else window.addEventListener('load', reg);
+  }
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    S.installEvt = e;
+    var b = $('#install-btn');
+    if (b) b.hidden = false;
+  });
+  window.addEventListener('appinstalled', function () {
+    S.installEvt = null;
+    $('#install-btn').hidden = true;
+    toast('Đã cài PRINT COST 3D', 'ok');
+  });
+  function doInstall() {
+    if (!S.installEvt) return;
+    var evt = S.installEvt;
+    evt.prompt();
+    Promise.resolve(evt.userChoice).then(function () {
+      S.installEvt = null;
+      $('#install-btn').hidden = true;
+      renderInstallStatus();
+    });
+  }
+
+  /* =========================================================
+   * SỰ KIỆN
+   * ======================================================= */
+  function formatIntInput(inp) {
+    var raw = inp.value;
+    var caret = inp.selectionStart == null ? raw.length : inp.selectionStart;
+    var before = raw.slice(0, caret).replace(/\D/g, '').length;
+    var digits = raw.replace(/\D/g, '').replace(/^0+(?=\d)/, '').slice(0, 13);
+    var out = digits ? group(digits) : '';
+    if (out === raw) return;
+    inp.value = out;
+    var pos = 0, seen = 0;
+    while (pos < out.length && seen < before) { if (out.charAt(pos) !== '.') seen++; pos++; }
+    try { inp.setSelectionRange(pos, pos); } catch (e) { /* bỏ qua */ }
+  }
+  function sanitizeDecInput(inp) {
+    var raw = inp.value;
+    var out = raw.replace(/[^\d.,]/g, '');
+    if (out === raw) return;
+    var caret = Math.min(inp.selectionStart == null ? out.length : inp.selectionStart, out.length);
+    inp.value = out;
+    try { inp.setSelectionRange(caret, caret); } catch (e) { /* bỏ qua */ }
+  }
+
+  function bindEvents() {
+    document.addEventListener('click', function (e) {
+      var el = e.target.closest ? e.target.closest('[data-action]') : null;
+      if (!el) return;
+      var a = el.getAttribute('data-action'), id = el.getAttribute('data-id'), from = el.getAttribute('data-from');
+      switch (a) {
+        case 'add-printer': openPrinterForm(null, { from: from }); break;
+        case 'edit-printer': openPrinterForm(findById(S.printers, id), { from: from }); break;
+        case 'dup-printer': openPrinterForm(findById(S.printers, id), { dup: true }); break;
+        case 'del-printer': deletePrinter(id); break;
+        case 'use-printer': usePrinter(id); break;
+        case 'add-batch': openBatchForm(null, { from: from }); break;
+        case 'edit-batch': openBatchForm(findById(S.batches, id), { from: from }); break;
+        case 'dup-batch': openBatchForm(findById(S.batches, id), { dup: true }); break;
+        case 'toggle-batch': toggleBatch(id); break;
+        case 'del-batch': deleteBatch(id); break;
+        case 'open-quote': openQuote(id); break;
+        case 'edit-quote': startEdit(findById(S.quotes, id), false); break;
+        case 'reuse-quote': startEdit(findById(S.quotes, id), true); break;
+        case 'del-quote': deleteQuote(id); break;
+        case 'save-quote': saveQuote(el.getAttribute('data-mode')); break;
+        case 'cancel-edit': cancelEdit(); break;
+        case 'reset-form': resetForm(); break;
+        case 'qty-dec': stepQty(-1); break;
+        case 'qty-inc': stepQty(1); break;
+        case 'set-view': setView(el.value, el.getAttribute('data-scope')); break;
+        case 'close-modal': closeModal(); break;
+        case 'save-settings': saveSettingsForm(); break;
+        case 'apply-elec-all': applyElecAll(); break;
+        case 'export': exportBackup(); break;
+        case 'import': $('#import-file').click(); break;
+        case 'do-import': doImport(el.getAttribute('data-mode')); break;
+        case 'persist':
+          askPersist(true).then(function (ok) {
+            toast(ok ? 'Đã bật lưu trữ bền vững' : 'Trình duyệt chưa cho phép – hãy cài app lên màn hình chính', ok ? 'ok' : '');
+            renderStorageInfo();
+          });
+          break;
+        case 'install': doInstall(); break;
+        case 'reseed': reseed(); break;
+        case 'wipe': wipeAll(); break;
+      }
+    });
+
+    document.addEventListener('input', function (e) {
+      var t = e.target;
+      if (!t || !t.matches) return;
+      if (t.matches('[data-int]')) formatIntInput(t);
+      else if (t.matches('[data-dec]')) sanitizeDecInput(t);
+      clearFieldErr(t);
+      if (t.closest('#calc-form')) {
+        if (t.id === 'f-name') {
+          var rn = $('#result .res-head .rn');
+          if (rn) rn.textContent = t.value.trim() || 'Sản phẩm chưa đặt tên';
+          if (S.saved && !S.stale) { S.saved = false; $('#save-actions').innerHTML = saveButtonsHTML(); }
+        } else if (t.hasAttribute('data-recalc')) markStale();
+      }
+      if (t.closest('#pf')) updatePrinterPreview();
+      if (t.closest('#bf')) updateBatchPreview(t);
+      if (t.id === 'batch-search') renderBatches();
+      if (t.id === 'quote-search') renderHistory();
+    });
+
+    document.addEventListener('change', function (e) {
+      var t = e.target;
+      if (t.id === 'f-printer' || t.id === 'f-batch') {
+        if (t.value && t.value !== '__snap__') {
+          if (t.id === 'f-printer') S.settings.lastPrinterId = t.value; else S.settings.lastBatchId = t.value;
+          saveSettings();
+        }
+        clearFieldErr(t);
+        updateInfoLines();
+        markStale();
+      } else if (t.name === 'mode') {
+        updateModeHint();
+        S.settings.lastMode = getMode();
+        saveSettings();
+        markStale();
+      } else if (t.id === 'show-hidden') {
+        renderBatches();
+      } else if (t.id === 'import-file') {
+        var f = t.files && t.files[0];
+        if (f) onImportFile(f, f.name).then(function () { t.value = ''; });
+      }
+    });
+
+    $('#calc-form').addEventListener('submit', function (e) { e.preventDefault(); doCalc(); });
+    modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+    modal.addEventListener('close', function () { modal.innerHTML = ''; S.openQuoteId = null; });
+    window.addEventListener('hashchange', route);
+  }
+
+  /* =========================================================
+   * KHỞI ĐỘNG
+   * ======================================================= */
+  function showStorageWarning(mode) {
+    var el = $('#storage-warning');
+    if (mode === 'idb') { el.hidden = true; return; }
+    el.hidden = false;
+    el.innerHTML = mode === 'local'
+      ? '<b>Lưu ý:</b> trình duyệt đang chặn IndexedDB nên dữ liệu được lưu tạm bằng localStorage. Hãy mở app bằng Safari/Chrome bình thường (không ẩn danh) và xuất file sao lưu thường xuyên.'
+      : '<b>Chế độ xem thử:</b> môi trường này không cho lưu dữ liệu – mọi thứ sẽ mất khi đóng trang. Mở app bằng trình duyệt hoặc cài lên màn hình chính để lưu lâu dài.';
+  }
+  function renderAll() {
+    renderSelects({ noStale: true });
+    renderPrinters();
+    renderBatches();
+    renderHistory();
+  }
+  function boot() {
+    modal = $('#modal');
+    bindEvents();
+    try { registerSW(); } catch (e) { console.warn(e); }
+    DB.init().then(function (mode) {
+      showStorageWarning(mode);
+      return loadAll();
+    }).then(function () {
+      if (!S.settings.seeded) {
+        S.settings.seeded = true;
+        var tasks = [saveSettings()];
+        if (!S.printers.length) {
+          var defs = makeDefaultPrinters();
+          S.printers = defs;
+          tasks.push(DB.writeAll({ printers: defs }, false));
+        }
+        return Promise.all(tasks);
+      }
+    }).then(function () {
+      $('#boot').hidden = true;
+      setDec($('#f-waste'), S.settings.wastePct, 2);
+      setMode(S.settings.lastMode === 'batch' ? 'batch' : 'item');
+      renderAll();
+      route();
+    }).catch(function (err) {
+      console.error(err);
+      $('#boot').textContent = 'Không mở được dữ liệu: ' + ((err && err.message) || err);
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+</body>
+</html>
